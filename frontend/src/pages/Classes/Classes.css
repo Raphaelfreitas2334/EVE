@@ -1,25 +1,270 @@
-.classes-content {
-
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-
+.classes-page {
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
 }
 
-.classes-main {
+.classes-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(280px, .96fr);
+  align-items: start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
 
-    flex: 1;
-    min-width: 0;
-
+.classes-main,
+.classes-sidebar {
+  min-width: 0;
 }
 
 .classes-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
 
-    width: 320px;
+.classes-page .panel {
+  overflow: hidden;
+  color: #F8F5FC;
+  background:
+    radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 46%),
+    linear-gradient(145deg, #1C192A, #14121F 76%);
+  border: 1px solid color-mix(in srgb, var(--primary) 54%, rgba(255, 255, 255, .12));
+  border-radius: 13px;
+  box-shadow: 0 9px 25px rgba(7, 3, 20, .21);
+}
 
-    display: flex;
-    flex-direction: column;
+.classes-page .panel-header {
+  padding: 9px 13px;
+  background: transparent;
+  border-bottom: 1px solid rgba(216, 197, 255, .13);
+}
 
-    gap: 20px;
+.classes-page .panel-header h3 {
+  color: #F8F5FC;
+  font-size: 15px;
+  font-weight: 750;
+}
 
+.classes-page .panel-body {
+  min-height: 0;
+  padding: 10px;
+  color: #F8F5FC;
+  background: transparent;
+}
+
+.classes-sidebar .panel-header {
+  padding: 7px 11px;
+}
+
+.classes-sidebar .panel-header h3 {
+  font-size: 13px;
+}
+
+.classes-sidebar .panel-body {
+  padding: 8px 10px;
+}
+
+.classes-main .eve-table {
+  --eve-table-bg: #151321;
+  --eve-table-surface: #1C192A;
+  --eve-table-border: rgba(226, 211, 255, .1);
+  --eve-table-text: #F5F2F8;
+  --eve-table-chrome-text: #F8F5FC;
+  --eve-table-muted: #B0A8BD;
+  --eve-table-primary: var(--primary);
+  --eve-table-primary-soft: color-mix(in srgb, var(--primary) 14%, transparent);
+
+  overflow: hidden;
+  background: var(--eve-table-bg);
+  border: 1px solid rgba(226, 211, 255, .11);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.classes-main .eve-table-toolbar {
+  min-height: 34px;
+  padding: 0 12px;
+  background: #1C192A;
+}
+
+.classes-main .eve-table-toolbar-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.classes-main .eve-table-toolbar-action {
+  width: 29px;
+  height: 29px;
+}
+
+.classes-main .eve-table-toolbar-divider {
+  height: 19px;
+  margin: 0 4px;
+}
+
+.classes-main .eve-table-head {
+  min-height: 29px;
+  padding: 0 7px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.classes-main .eve-table-head-label {
+  font-size: 9px;
+}
+
+.classes-main .eve-table-row {
+  gap: 9px;
+  padding: 0 10px;
+}
+
+.classes-main .eve-table-cell {
+  min-height: 34px;
+  padding: 0 2px;
+  font-size: 9px;
+}
+
+.classes-table-class {
+  gap: 1px;
+}
+
+.classes-table-class strong {
+  color: #F8F5FC;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.classes-table-class span {
+  color: #B9B1C8;
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.classes-table-status {
+  width: auto;
+  min-width: 76px;
+  min-height: 18px;
+  padding: 2px 9px;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.classes-main .eve-table-pagination {
+  min-height: 40px;
+  padding: 5px 11px;
+  background: #1C192A;
+}
+
+.classes-main .eve-table-pagination-info {
+  font-size: 9px;
+}
+
+.classes-main .eve-table-pagination-pages button {
+  width: 27px;
+  height: 27px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.classes-main .eve-table-pagination-size {
+  width: 120px;
+}
+
+.classes-main .eve-table-pagination-size .eve-select-wrapper select {
+  height: 28px;
+  padding-left: 8px;
+  border-radius: 7px;
+  font-size: 9px;
+}
+
+.classes-sidebar .eve-doughnut-chart,
+.classes-sidebar .eve-bar-chart {
+  width: 100%;
+}
+
+.classes-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.classes-page .summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 49px;
+  padding: 7px 8px;
+  background: rgba(24, 20, 38, .75);
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, rgba(255, 255, 255, .1));
+  border-radius: 8px;
+}
+
+.classes-page .summary-item svg {
+  width: 18px;
+  height: 18px;
+  color: color-mix(in srgb, var(--primary) 78%, #E7B5FF);
+}
+
+.classes-page .summary-item div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.classes-page .summary-item strong {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.classes-page .summary-item span {
+  overflow: hidden;
+  color: #D0C9DC;
+  font-size: 8px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .classes-content {
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .classes-content {
+    grid-template-columns: 1fr;
+  }
+
+  .classes-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .classes-sidebar .panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .classes-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .classes-sidebar .panel:last-child {
+    grid-column: auto;
+  }
+
+  .classes-page .panel-body {
+    padding: 8px;
+  }
+
+  .classes-summary {
+    gap: 6px;
+  }
 }

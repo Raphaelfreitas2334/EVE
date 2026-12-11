@@ -1,0 +1,59 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #f8f7ff;
+  background: #0d0916;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --eve-bg: #0d0916;
+  --eve-surface: #151020;
+  --eve-surface-light: #1d1530;
+  --eve-purple: #842cf5;
+  --eve-purple-light: #b45cff;
+  --eve-text: #f8f7ff;
+  --eve-muted: #a69bbd;
+  --eve-border: rgba(171, 111, 255, 0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--eve-bg);
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #842cf5;
+  color: white;
+}

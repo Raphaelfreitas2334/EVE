@@ -18,11 +18,13 @@ import type { AttendanceModel } from "../../data/mockAttendance";
 
 interface AttendanceTableProps {
     rows: AttendanceModel[];
+    allRows: AttendanceModel[];
     table: ReturnType<typeof useAttendance>["table"];
 }
 
 const AttendanceTable = ({
     rows,
+    allRows,
     table,
 }: AttendanceTableProps) => {
 
@@ -30,7 +32,7 @@ const AttendanceTable = ({
         {
             key: "name",
             title: "Aluno",
-            width: "2fr",
+            width: "minmax(150px, 1.4fr)",
             render: (student) => (
                 <div
                     style={{
@@ -47,18 +49,18 @@ const AttendanceTable = ({
         {
             key: "course",
             title: "Curso",
-            width: "2fr",
+            width: "minmax(135px, 1.3fr)",
         },
         {
             key: "classroom",
             title: "Turma",
-            width: "1fr",
+            width: "minmax(70px, .8fr)",
         },
         {
             key: "attendance",
             title: "Presenças",
             align: "center",
-            width: "120px",
+            width: "84px",
             render: (student) => (
                 <span>
                     {student.attendance} /{" "}
@@ -70,7 +72,7 @@ const AttendanceTable = ({
             key: "frequency",
             title: "Frequência",
             align: "center",
-            width: "120px",
+            width: "78px",
             render: (student) => (
                 <span>
                     {student.frequency.toFixed(1).replace(".", ",")}%
@@ -81,7 +83,7 @@ const AttendanceTable = ({
             key: "status",
             title: "Status",
             align: "center",
-            width: "140px",
+            width: "90px",
             render: (student) => {
                 const variants = {
                     Excelente: "success",
@@ -104,6 +106,7 @@ const AttendanceTable = ({
             rowKey="id"
             columns={columns}
             rows={rows}
+            allRows={allRows}
             table={table}
             actions={() => (
                 <EveButton
@@ -113,7 +116,7 @@ const AttendanceTable = ({
                 />
             )}
             actionsTitle="Ações"
-            actionsWidth="120px"
+            actionsWidth="58px"
             emptyTitle="Nenhum registro encontrado"
             emptyDescription="Não há alunos para exibir com os filtros selecionados."
         />

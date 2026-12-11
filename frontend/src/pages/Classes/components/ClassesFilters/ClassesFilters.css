@@ -1,61 +1,149 @@
-
 .classes-filters {
-    display: grid;
-    grid-template-columns:
-        minmax(220px, 1.5fr)
-        repeat(3, minmax(150px, 1fr))
-        auto;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    padding: 16px;
-    box-sizing: border-box;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--card);
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 9px 12px 11px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 48%),
+    linear-gradient(125deg, #201632, #171322 78%);
+  border: 1px solid color-mix(in srgb, var(--primary) 80%, #30213F);
+  border-radius: 11px;
+  box-shadow: 0 8px 23px rgba(8, 3, 22, 0.2);
+}
+
+.classes-filters-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.classes-filters-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  color: #F1D7FF;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 90%, #A62EFF), #341060);
+  border: 1px solid color-mix(in srgb, var(--primary) 68%, #E8C4FF);
+  border-radius: 8px;
+}
+
+.classes-filters-heading h2 {
+  margin: 0;
+  color: #F8F5FC;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.classes-filters-heading p {
+  margin: 2px 0 0;
+  color: #D1C9DD;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.classes-filters-controls {
+  display: grid;
+  grid-template-columns: minmax(205px, 1.35fr) repeat(3, minmax(130px, 1fr)) minmax(90px, .55fr);
+  align-items: end;
+  gap: 10px;
 }
 
 .classes-filters-search,
 .classes-filters-select,
 .classes-filters-clear {
-    min-width: 0;
-    width: 100%;
+  min-width: 0;
+  width: 100%;
 }
 
-.classes-filters-clear {
-    display: flex;
-    justify-content: flex-end;
+.classes-filters .eve-search {
+  height: 30px;
+  padding: 0 10px;
+  background: rgba(24, 18, 38, 0.96);
+  border-color: rgba(180, 154, 220, 0.32);
+  border-radius: 7px;
 }
 
-.classes-filters-clear button {
-    width: 100%;
-    min-width: 120px;
-    white-space: nowrap;
+.classes-filters .eve-search input {
+  color: #F8F5FC;
+  font-size: 10px;
 }
 
-@media (max-width: 1100px) {
-    .classes-filters {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .classes-filters-search {
-        grid-column: 1 / -1;
-    }
-
-    .classes-filters-clear {
-        justify-content: stretch;
-    }
+.classes-filters .eve-search input::placeholder {
+  color: #AAA2BC;
+  opacity: 1;
 }
 
-@media (max-width: 600px) {
-    .classes-filters {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 12px;
-    }
+.classes-filters .eve-search .search-icon {
+  width: 14px;
+  height: 14px;
+  color: #B9ADCE;
+}
 
-    .classes-filters-search,
-    .classes-filters-clear {
-        grid-column: auto;
-    }
+.classes-filters .eve-search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.classes-filters .eve-select-wrapper select {
+  height: 30px;
+  padding: 0 30px 0 10px;
+  color: #F8F5FC;
+  background: rgba(24, 18, 38, 0.96);
+  border-color: rgba(180, 154, 220, 0.32);
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.classes-filters .eve-select-wrapper select:hover {
+  background: #211934;
+  border-color: color-mix(in srgb, var(--primary) 72%, #FFFFFF);
+}
+
+.classes-filters .eve-select-wrapper select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.classes-filters .eve-select-wrapper select option {
+  color: #F8F5FC;
+  background: #1B1628;
+}
+
+.classes-filters .eve-select-icon {
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  color: color-mix(in srgb, var(--primary) 78%, #E5B5FF);
+}
+
+.classes-filters .classes-clear-button {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  color: var(--primary);
+  background: #F8F5FF;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, #FFFFFF);
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.classes-filters .classes-clear-button:hover {
+  background: #FFFFFF;
+}
+
+@media (max-width: 1050px) {
+  .classes-filters-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .classes-filters-controls {
+    grid-template-columns: 1fr;
+  }
 }

@@ -14,6 +14,7 @@
 
     --background: #F5F7FB;
     --surface: #FFFFFF;
+    --card: var(--surface);
     --surface-hover: #F8FAFC;
 
     /* =====================================================
@@ -28,8 +29,11 @@
     ===================================================== */
 
     --text: #111827;
+    --text-primary: var(--text);
     --text-secondary: #6B7280;
     --text-muted: #9CA3AF;
+    --foreground: var(--text);
+    --muted-foreground: #64748B;
 
     /* =====================================================
        BORDER
@@ -79,4 +83,17 @@
 
     --transition: .25s;
 
+}
+
+:root[data-eve-theme="dark"] {
+    --foreground: #F8FAFC;
+    --muted-foreground: #94A3B8;
+    --text: var(--foreground);
+    --text-primary: var(--foreground);
+    --text-secondary: #CBD5E1;
+    --text-muted: var(--muted-foreground);
+    --card: #15131F;
+    --surface: #15131F;
+    --surface-hover: #211D2E;
+    --navbar: #15131F;
 }

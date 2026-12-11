@@ -2,8 +2,9 @@
     --eve-table-bg: var(--card, #15131F);
     --eve-table-surface: var(--background-secondary, #1B1827);
     --eve-table-border: var(--border, rgba(255, 255, 255, .08));
-    --eve-table-text: var(--foreground, #F8FAFC);
-    --eve-table-muted: var(--muted-foreground, #94A3B8);
+    --eve-table-text: var(--text-primary, #F8FAFC);
+    --eve-table-chrome-text: #F8FAFC;
+    --eve-table-muted: var(--text-secondary, #94A3B8);
     --eve-table-primary: var(--primary, #8B5CF6);
     --eve-table-primary-soft: var(--primary-soft, rgba(139, 92, 246, .12));
 

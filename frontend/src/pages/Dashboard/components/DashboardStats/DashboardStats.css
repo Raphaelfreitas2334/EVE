@@ -1,11 +1,99 @@
-.dashboard-stats{
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
 
-    display:grid;
+.dashboard-stat-card {
+  --stat-accent: var(--primary);
 
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 54px;
+  overflow: hidden;
+  padding: 7px 8px;
+  background:
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--stat-accent) 20%, transparent), transparent 58%),
+    linear-gradient(135deg, #211A35, #191528);
+  border: 1px solid color-mix(in srgb, var(--stat-accent) 29%, #302845);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(7, 4, 20, 0.16);
+}
 
-    gap:24px;
+.dashboard-stat-card.green {
+  --stat-accent: #18D98B;
+}
 
-    margin-bottom:32px;
+.dashboard-stat-card.purple {
+  --stat-accent: color-mix(in srgb, var(--primary) 72%, #D8A0FF);
+}
 
+.dashboard-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  color: var(--stat-accent);
+  background: color-mix(in srgb, var(--stat-accent) 16%, transparent);
+  border-radius: 8px;
+}
+
+.dashboard-stat-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.dashboard-stat-copy > span {
+  overflow: hidden;
+  color: #D2CCDF;
+  font-size: 9px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-stat-copy > strong {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dashboard-stat-copy > small {
+  color: var(--stat-accent);
+  font-size: 8px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.dashboard-stat-sparkline {
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  width: 34%;
+  height: 19px;
+  overflow: visible;
+  opacity: 0.95;
+}
+
+.dashboard-stat-sparkline polyline {
+  fill: none;
+  stroke: var(--stat-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--stat-accent) 70%, transparent));
+}
+
+@media (max-width: 620px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

@@ -36,6 +36,9 @@ export interface EveDataTableProps<T = EveDataTableRow> {
 
     rows: T[];
 
+    /** Complete set matching page filters, before the current page is applied. */
+    allRows?: T[];
+
     table?: TableState<T>;
 
     hoverRows?: boolean;

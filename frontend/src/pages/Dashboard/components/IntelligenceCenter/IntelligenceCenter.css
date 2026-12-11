@@ -1,78 +1,108 @@
-.intelligence-center{
-    margin:32px 0;
+.intelligence-center {
+  min-width: 0;
 }
 
-.intelligence-title{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    margin-bottom:24px;
+.intelligence-title {
+  margin: 0 0 7px 2px;
 }
 
-.intelligence-title svg{
-    color:var(--primary);
+.intelligence-heading-icon {
+  color: #CF91FF;
 }
 
-.intelligence-title h2{
-    color:var(--text);
-    margin-bottom:4px;
+.intelligence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.intelligence-title p{
-    color:var(--text-secondary);
+.intelligence-card.eve-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 5px 8px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(5, 3, 15, 0.14);
 }
 
-.intelligence-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:24px;
+.intelligence-card.eve-card:hover {
+  transform: translateY(-1px);
 }
 
-.insight-icon{
-    width:52px;
-    height:52px;
-    border-radius:14px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin-bottom:18px;
+.intelligence-card.danger {
+  background:
+    radial-gradient(ellipse at 100% 50%, rgba(255, 74, 118, 0.28), transparent 60%),
+    linear-gradient(110deg, #35182E, #21152C);
+  border-color: rgba(255, 92, 139, 0.24);
 }
 
-.insight-icon.success{
-    background:#DCFCE7;
-    color:var(--success);
+.intelligence-card.success {
+  background:
+    radial-gradient(ellipse at 100% 50%, rgba(26, 220, 139, 0.25), transparent 60%),
+    linear-gradient(110deg, #15382F, #17242C);
+  border-color: rgba(39, 220, 153, 0.22);
 }
 
-.insight-icon.warning{
-    background:#FEF3C7;
-    color:var(--warning);
+.intelligence-card.warning {
+  background:
+    radial-gradient(ellipse at 100% 50%, rgba(54, 169, 255, 0.28), transparent 60%),
+    linear-gradient(110deg, #17334A, #191E38);
+  border-color: rgba(76, 177, 255, 0.24);
 }
 
-.insight-icon.danger{
-    background:#FEE2E2;
-    color:var(--danger);
+.insight-icon {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  border-radius: 8px;
 }
 
-.intelligence-grid h3{
-    margin-bottom:10px;
-    color:var(--text);
+.insight-icon.danger { color: #FF6E94; background: rgba(255, 80, 110, 0.18); }
+.insight-icon.success { color: #43E6A6; background: rgba(24, 217, 139, 0.18); }
+.insight-icon.warning { color: #52C0FF; background: rgba(62, 174, 255, 0.18); }
+
+.intelligence-card-copy {
+  min-width: 0;
 }
 
-.intelligence-grid p{
-    color:var(--text-secondary);
-    line-height:1.6;
-    margin-bottom:20px;
+.intelligence-card h3 {
+  margin: 0 0 2px;
+  overflow: hidden;
+  color: #F5F1FF;
+  font-size: 8px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.insight-button{
-    border:none;
-    background:none;
-    color:var(--primary);
-    font-weight:600;
-    cursor:pointer;
-    padding:0;
+.intelligence-card p {
+  margin: 0;
+  overflow: hidden;
+  color: #C3BCD2;
+  font-size: 7px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.insight-button:hover{
-    text-decoration:underline;
+.insight-button {
+  margin-top: 3px;
+  padding: 0;
+  color: #C48AFF;
+  background: transparent;
+  border: 0;
+  font-size: 7px;
+  font-weight: 650;
+}
+
+@media (max-width: 620px) {
+  .intelligence-grid {
+    grid-template-columns: 1fr;
+  }
 }

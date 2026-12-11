@@ -1,0 +1,464 @@
+.settings-system {
+    gap: 10px;
+}
+
+.settings-system-status {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 66px;
+    padding: 9px 15px !important;
+    border-color: rgba(245, 158, 11, 0.72) !important;
+    background: linear-gradient(110deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.035)) !important;
+}
+
+.settings-system-status-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid rgba(245, 158, 11, 0.44);
+    border-radius: 11px;
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+}
+
+.settings-system-status-divider {
+    width: 1px;
+    height: 36px;
+    flex: 0 0 1px;
+    background: var(--border, #e2e8f0);
+}
+
+.settings-system-status-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.settings-system-status-copy h3 {
+    margin: 0;
+    color: var(--foreground, #111827);
+    font-size: 0.93rem;
+    font-weight: 700;
+}
+
+.settings-system-status-copy p {
+    margin: 2px 0 0;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.75rem;
+}
+
+.settings-system-badge,
+.settings-system-service-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.09);
+    color: #fbbf24;
+    font-size: 0.68rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.settings-system-badge {
+    padding: 6px 10px;
+    font-size: 0.73rem;
+}
+
+.settings-system-badge > span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.settings-system-grid {
+    display: grid;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.settings-system-installation-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.settings-system-maintenance-grid {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+
+.settings-system-card {
+    min-width: 0;
+    padding: 12px 14px !important;
+}
+
+.settings-system-card-header {
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.settings-system-card-header .settings-card-header-icon {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+    border-radius: 10px;
+}
+
+.settings-system-details-list,
+.settings-system-services-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-system-detail-row,
+.settings-system-service-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 35px;
+    padding: 4px 2px;
+    border-top: 1px solid rgba(124, 58, 237, 0.15);
+    color: var(--foreground, #111827);
+}
+
+.settings-system-detail-row > svg,
+.settings-system-service-row > svg {
+    flex: 0 0 18px;
+    color: var(--muted-foreground, #64748b);
+}
+
+.settings-system-detail-row strong,
+.settings-system-service-row strong {
+    min-width: 0;
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.settings-system-detail-row > span {
+    min-width: 0;
+    margin-left: auto;
+    overflow: hidden;
+    font-size: 0.73rem;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.settings-system-detail-row > span.is-long-value {
+    max-width: 58%;
+    font-size: 0.68rem;
+}
+
+.settings-system-service-row > div {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.settings-system-service-row small {
+    overflow: hidden;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.64rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.settings-system-database-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-system-database-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+    margin: 0 0 10px;
+}
+
+.settings-system-database-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    background: var(--primary-soft, rgba(124, 58, 237, 0.1));
+    color: var(--primary, #7c3aed);
+}
+
+.settings-system-database-status > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.settings-system-database-status strong,
+.settings-system-backup-row strong,
+.settings-system-empty-state strong {
+    color: var(--foreground, #111827);
+    font-size: 0.79rem;
+    font-weight: 650;
+}
+
+.settings-system-database-status p {
+    margin: 2px 0 0;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.67rem;
+    line-height: 1.4;
+}
+
+.settings-system-secondary-action {
+    width: 100% !important;
+    height: 36px !important;
+    min-height: 36px;
+    border-radius: 9px !important;
+    border: 1px solid var(--primary, #7c3aed) !important;
+    background: transparent !important;
+    color: var(--foreground, #111827) !important;
+    box-shadow: none !important;
+}
+
+.settings-system-secondary-action:disabled,
+.settings-system-actions .eve-button:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.settings-system-backup-settings {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-system-backup-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 37px;
+    padding: 4px 2px;
+    border-top: 1px solid rgba(124, 58, 237, 0.15);
+    color: var(--muted-foreground, #64748b);
+}
+
+.settings-system-backup-row > div {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.settings-system-backup-row small {
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.66rem;
+}
+
+.settings-system-backup-row > span:last-child {
+    margin-left: auto;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.7rem;
+}
+
+.settings-system-disabled-switch {
+    position: relative;
+    width: 40px;
+    height: 23px;
+    margin-left: auto;
+    appearance: none;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    border-radius: 999px;
+    background: #686577;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.settings-system-disabled-switch::after {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+}
+
+.settings-system-action-note {
+    margin: 6px 0 9px;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.66rem;
+    line-height: 1.4;
+}
+
+.settings-system-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.settings-system-actions .eve-button {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 9px;
+    font-size: 0.72rem;
+}
+
+.settings-system-log-card {
+    padding-bottom: 11px !important;
+}
+
+.settings-system-empty-state {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 53px;
+    padding: 8px 10px;
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    border-radius: 11px;
+    background: rgba(15, 13, 23, 0.12);
+}
+
+.settings-system-empty-state > span {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    border-radius: 9px;
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+}
+
+.settings-system-empty-state > div {
+    min-width: 0;
+}
+
+.settings-system-empty-state strong {
+    display: block;
+}
+
+.settings-system-empty-state p {
+    margin: 2px 0 0;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.68rem;
+}
+
+.settings-system-log-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0 0 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--primary, #7c3aed);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.settings-system-log-link:disabled {
+    opacity: 0.62;
+    cursor: not-allowed;
+}
+
+[data-eve-theme="dark"] .settings-system-status-copy h3,
+[data-eve-theme="dark"] .settings-system-detail-row,
+[data-eve-theme="dark"] .settings-system-service-row strong,
+[data-eve-theme="dark"] .settings-system-database-status strong,
+[data-eve-theme="dark"] .settings-system-backup-row strong,
+[data-eve-theme="dark"] .settings-system-empty-state strong {
+    color: #f8fafc;
+}
+
+[data-eve-theme="dark"] .settings-system-status-copy p,
+[data-eve-theme="dark"] .settings-system-service-row small,
+[data-eve-theme="dark"] .settings-system-database-status p,
+[data-eve-theme="dark"] .settings-system-backup-row,
+[data-eve-theme="dark"] .settings-system-backup-row small,
+[data-eve-theme="dark"] .settings-system-backup-row > span:last-child,
+[data-eve-theme="dark"] .settings-system-action-note,
+[data-eve-theme="dark"] .settings-system-empty-state p {
+    color: #b8c0d4;
+}
+
+[data-eve-theme="dark"] .settings-system-status-divider {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+[data-eve-theme="dark"] .settings-system-detail-row,
+[data-eve-theme="dark"] .settings-system-service-row,
+[data-eve-theme="dark"] .settings-system-backup-row {
+    border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-eve-theme="dark"] .settings-system-detail-row > svg,
+[data-eve-theme="dark"] .settings-system-service-row > svg {
+    color: #b8c0d4;
+}
+
+[data-eve-theme="dark"] .settings-system-empty-state {
+    border-color: rgba(255, 255, 255, 0.09);
+    background: rgba(12, 10, 20, 0.3);
+}
+
+[data-eve-theme="dark"] .settings-system-secondary-action:disabled {
+    color: #c4bdd2;
+}
+
+@media (max-width: 1150px) {
+    .settings-system-installation-grid,
+    .settings-system-maintenance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .settings-system-status {
+        flex-wrap: wrap;
+    }
+
+    .settings-system-status-divider {
+        display: none;
+    }
+
+    .settings-system-badge {
+        margin-left: 55px;
+    }
+
+    .settings-system-installation-grid,
+    .settings-system-maintenance-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .settings-system-badge {
+        margin-left: 0;
+    }
+
+    .settings-system-service-row {
+        flex-wrap: wrap;
+    }
+
+    .settings-system-service-status {
+        margin-left: 27px;
+    }
+
+    .settings-system-detail-row > span.is-long-value {
+        max-width: 53%;
+        font-size: 0.61rem;
+    }
+}

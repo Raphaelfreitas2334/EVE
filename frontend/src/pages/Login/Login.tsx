@@ -4,7 +4,7 @@ import LoginHero from "./components/LoginHero/LoginHero";
 import LoginForm from "./components/LoginForm/LoginForm";
 
 const Login = () => {
-  return(
+  return (
     <div className="login-page">
       <div className="login-container">
         <LoginHero />

@@ -1,0 +1,607 @@
+
+/* =====================================================
+   EVE DASHBOARD - REORGANIZAÇÃO VISUAL
+   Mantém os componentes e funcionalidades existentes.
+===================================================== */
+
+/* -----------------------------------------------------
+   LAYOUT GERAL
+----------------------------------------------------- */
+
+.dashboard-page {
+  gap: 18px;
+  padding-bottom: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-page > * {
+  min-width: 0;
+}
+
+/* -----------------------------------------------------
+   CABEÇALHO
+----------------------------------------------------- */
+
+.dashboard-page .dashboard-overview-header {
+  gap: 18px;
+  margin-bottom: 2px;
+}
+
+.dashboard-page .dashboard-overview-title {
+  gap: 14px;
+}
+
+.dashboard-page .dashboard-overview-icon {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+  border-radius: 13px;
+}
+
+.dashboard-page .dashboard-overview-header h1 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-page .dashboard-overview-header p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dashboard-page .dashboard-header-actions {
+  gap: 10px;
+}
+
+.dashboard-page .dashboard-period-select,
+.dashboard-page .dashboard-export-button {
+  min-height: 42px;
+  padding: 0 14px;
+  gap: 9px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.dashboard-page .dashboard-period-select select {
+  max-width: 145px;
+}
+
+/* -----------------------------------------------------
+   CARDS DE INDICADORES
+----------------------------------------------------- */
+
+.dashboard-page .dashboard-stats {
+  gap: 14px;
+}
+
+.dashboard-page .dashboard-stat-card {
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.dashboard-page .dashboard-stat-icon {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  border-radius: 12px;
+}
+
+.dashboard-page .dashboard-stat-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dashboard-page .dashboard-stat-copy {
+  gap: 4px;
+}
+
+.dashboard-page .dashboard-stat-copy > span {
+  font-size: 12px;
+}
+
+.dashboard-page .dashboard-stat-copy > strong {
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.dashboard-page .dashboard-stat-copy > small {
+  font-size: 10px;
+}
+
+.dashboard-page .dashboard-stat-sparkline {
+  right: 14px;
+  bottom: 10px;
+  width: 28%;
+  height: 27px;
+}
+
+/* -----------------------------------------------------
+   FEED INSTITUCIONAL
+----------------------------------------------------- */
+
+.dashboard-page .dashboard-activities {
+  padding: 17px 18px;
+  border-radius: 15px;
+}
+
+.dashboard-page .dashboard-activities-header {
+  gap: 11px;
+  margin-bottom: 13px;
+}
+
+.dashboard-page .dashboard-section-icon {
+  width: 35px;
+  height: 35px;
+  flex-basis: 35px;
+  border-radius: 10px;
+}
+
+.dashboard-page .dashboard-section-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dashboard-page .dashboard-section-heading h2 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.dashboard-page .dashboard-section-heading p {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.dashboard-page .dashboard-text-action {
+  font-size: 11px;
+}
+
+.dashboard-page .dashboard-activity-row {
+  gap: 11px;
+  min-height: 45px;
+  padding: 6px 0;
+}
+
+.dashboard-page .dashboard-activity-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  border-radius: 9px;
+}
+
+.dashboard-page .dashboard-activity-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dashboard-page .dashboard-activity-copy {
+  gap: 3px;
+}
+
+.dashboard-page .dashboard-activity-copy strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.dashboard-page .dashboard-activity-copy span {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.dashboard-page .dashboard-activity-tag {
+  padding: 4px 8px;
+  font-size: 9px;
+}
+
+.dashboard-page .dashboard-activity-row time {
+  min-width: 38px;
+  font-size: 10px;
+}
+
+/* -----------------------------------------------------
+   PULSO DA INSTITUIÇÃO
+----------------------------------------------------- */
+
+.dashboard-page .dashboard-pulse {
+  padding: 17px 18px;
+  border-radius: 15px;
+}
+
+.dashboard-page .dashboard-pulse-header {
+  margin-bottom: 13px;
+}
+
+.dashboard-page .dashboard-pulse-grid {
+  gap: 10px;
+  align-items: stretch;
+}
+
+.dashboard-page .dashboard-pulse-card.eve-card {
+  height: 100%;
+  min-height: 150px;
+  padding: 13px;
+  border-radius: 12px;
+}
+
+.dashboard-page .pulse-card-header {
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.dashboard-page .pulse-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  border-radius: 9px;
+}
+
+.dashboard-page .pulse-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.dashboard-page .pulse-card-header h3 {
+  font-size: 13px;
+  white-space: normal;
+}
+
+.dashboard-page .pulse-list {
+  gap: 9px;
+}
+
+.dashboard-page .pulse-item {
+  gap: 7px;
+}
+
+.dashboard-page .pulse-dot {
+  width: 6px;
+  height: 6px;
+  flex-basis: 6px;
+  margin-top: 5px;
+}
+
+.dashboard-page .pulse-item p {
+  display: block;
+  overflow: visible;
+  font-size: 10px;
+  line-height: 1.45;
+  -webkit-line-clamp: unset;
+}
+
+.dashboard-page .pulse-button {
+  margin-top: 12px;
+  font-size: 10px;
+}
+
+/* -----------------------------------------------------
+   TÍTULO DAS SEÇÕES
+----------------------------------------------------- */
+
+.dashboard-page .intelligence-title {
+  margin: 0 0 12px 2px;
+}
+
+/* -----------------------------------------------------
+   CENTRO DE INTELIGÊNCIA
+----------------------------------------------------- */
+
+.dashboard-page .intelligence-grid {
+  gap: 12px;
+}
+
+.dashboard-page .intelligence-card.eve-card {
+  gap: 12px;
+  min-height: 95px;
+  padding: 14px;
+  border-radius: 13px;
+}
+
+.dashboard-page .insight-icon {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  border-radius: 10px;
+}
+
+.dashboard-page .insight-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.dashboard-page .intelligence-card h3 {
+  margin-bottom: 5px;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.dashboard-page .intelligence-card p {
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.dashboard-page .insight-button {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 10px;
+}
+
+/* -----------------------------------------------------
+   RESUMO EXECUTIVO EVE AI
+----------------------------------------------------- */
+
+.dashboard-page .dashboard-ai-summary.eve-card {
+  grid-template-columns: 76px minmax(210px, 0.9fr) minmax(0, 1.5fr);
+  gap: 18px;
+  min-height: 125px;
+  padding: 17px 22px;
+  border-radius: 15px;
+}
+
+.dashboard-page .dashboard-ai-robot-wrap {
+  width: 70px;
+  height: 75px;
+}
+
+.dashboard-page .dashboard-ai-robot-ring {
+  width: 65px;
+  height: 65px;
+}
+
+.dashboard-page .dashboard-ai-robot {
+  width: 65px;
+  height: 73px;
+}
+
+.dashboard-page .dashboard-ai-heading {
+  gap: 9px;
+}
+
+.dashboard-page .dashboard-ai-heading h2 {
+  font-size: 15px;
+}
+
+.dashboard-page .dashboard-ai-heading svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dashboard-page .dashboard-ai-intro p {
+  margin: 7px 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.dashboard-page .dashboard-ai-status {
+  font-size: 10px;
+}
+
+.dashboard-page .dashboard-ai-findings {
+  gap: 12px 16px;
+}
+
+.dashboard-page .dashboard-ai-finding {
+  gap: 8px;
+}
+
+.dashboard-page .dashboard-ai-finding svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dashboard-page .dashboard-ai-finding span {
+  overflow: visible;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* -----------------------------------------------------
+   GRÁFICOS - GRADE 2 X 2
+----------------------------------------------------- */
+
+.dashboard-page .dashboard-charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-page .dashboard-charts > .dashboard-chart-card.eve-card {
+  min-height: 285px;
+  padding: 17px;
+  border-radius: 15px;
+}
+
+.dashboard-page .dashboard-charts .chart-card-header {
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.dashboard-page .dashboard-charts .chart-card-header h3 {
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.dashboard-page .dashboard-charts .chart-card-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  border-radius: 9px;
+}
+
+.dashboard-page .dashboard-charts .chart-card-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.dashboard-page .dashboard-charts .chart-card-header p {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.dashboard-page .dashboard-charts .chart-card-body {
+  height: 220px;
+  min-width: 0;
+}
+
+.dashboard-page .dashboard-charts .eve-line-chart,
+.dashboard-page .dashboard-charts .eve-line-chart-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.dashboard-page .dashboard-charts .eve-bar-chart,
+.dashboard-page .dashboard-charts .eve-doughnut-chart,
+.dashboard-page .dashboard-charts .eve-radar-chart {
+  width: 100%;
+  height: 100% !important;
+}
+
+.dashboard-page .dashboard-charts canvas {
+  max-width: 100%;
+}
+
+/* -----------------------------------------------------
+   RESPONSIVIDADE
+----------------------------------------------------- */
+
+/* Notebooks e telas médias: liberar espaço para os cards */
+@media (max-width: 1200px) {
+  .dashboard-page .dashboard-middle-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dashboard-page .dashboard-pulse-card.eve-card {
+    min-height: 125px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .dashboard-page .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page .intelligence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-page .intelligence-card.eve-card {
+    min-height: 85px;
+  }
+
+  .dashboard-page .dashboard-ai-summary.eve-card {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+
+  .dashboard-page .dashboard-ai-findings {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-page .dashboard-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celulares */
+@media (max-width: 620px) {
+  .dashboard-page {
+    gap: 15px;
+  }
+
+  .dashboard-page .dashboard-overview-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-page .dashboard-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+    align-self: auto;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-page .dashboard-period-select,
+  .dashboard-page .dashboard-export-button {
+    min-height: 40px;
+    font-size: 11px;
+  }
+
+  .dashboard-page .dashboard-stat-card {
+    min-height: 82px;
+    padding: 12px;
+  }
+
+  .dashboard-page .dashboard-stat-copy > strong {
+    font-size: 22px;
+  }
+
+  .dashboard-page .dashboard-pulse-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-page .dashboard-pulse-card.eve-card {
+    min-height: 0;
+  }
+
+  .dashboard-page .dashboard-charts {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .dashboard-page .dashboard-charts > .dashboard-chart-card.eve-card {
+    min-height: 260px;
+  }
+
+  .dashboard-page .dashboard-charts .chart-card-body {
+    height: 200px;
+  }
+
+  .dashboard-page .dashboard-ai-summary.eve-card {
+    grid-template-columns: 55px minmax(0, 1fr);
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .dashboard-page .dashboard-ai-robot-wrap {
+    width: 55px;
+    height: 60px;
+  }
+
+  .dashboard-page .dashboard-ai-robot-ring {
+    width: 50px;
+    height: 50px;
+  }
+
+  .dashboard-page .dashboard-ai-robot {
+    width: 52px;
+    height: 59px;
+  }
+
+  .dashboard-page .dashboard-ai-findings {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-page .dashboard-activity-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-page .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-page .dashboard-overview-header h1 {
+    font-size: 20px;
+  }
+}

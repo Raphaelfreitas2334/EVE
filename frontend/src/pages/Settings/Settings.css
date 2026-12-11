@@ -1,0 +1,979 @@
+.settings-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.settings-page-header {
+    margin-bottom: 28px;
+}
+
+.settings-page-header h1 {
+    margin: 0;
+
+    color: var(--foreground, #111827);
+
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.settings-page-header p {
+    margin: 8px 0 0;
+
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.95rem;
+}
+
+.settings-layout {
+    display: grid;
+
+    grid-template-columns:
+        280px minmax(0, 1fr);
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ==========================================================
+   SIDEBAR
+========================================================== */
+
+.settings-sidebar {
+    height: fit-content;
+
+    padding: 18px;
+
+    background: var(--card, #ffffff);
+
+    border: 1px solid
+        var(--border, #e2e8f0);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.settings-sidebar-header {
+    padding: 4px 6px 18px;
+
+    border-bottom: 1px solid
+        var(--border, #e2e8f0);
+
+    margin-bottom: 12px;
+}
+
+.settings-sidebar-header h2 {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.settings-sidebar-header p {
+    margin: 5px 0 0;
+
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.settings-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    gap: 12px;
+
+    padding: 11px 10px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: var(--foreground, #334155);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.settings-nav-item:hover {
+    background: rgba(139, 92, 246, 0.06);
+}
+
+.settings-nav-item.active {
+    background: rgba(139, 92, 246, 0.1);
+
+    color: var(--primary, #7c3aed);
+}
+
+.settings-nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex: 0 0 34px;
+
+    border-radius: 9px;
+
+    background: #f8fafc;
+
+    color: #64748b;
+}
+
+.settings-nav-item.active
+    .settings-nav-icon {
+    background: rgba(139, 92, 246, 0.12);
+
+    color: var(--primary, #7c3aed);
+}
+
+.settings-nav-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.settings-nav-content strong {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.settings-nav-content small {
+    color: var(--muted-foreground, #94a3b8);
+
+    font-size: 0.7rem;
+
+    line-height: 1.3;
+}
+
+/* ==========================================================
+   CONTENT
+========================================================== */
+
+.settings-content {
+    min-width: 0;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.settings-section-header h2 {
+    margin: 0;
+
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.settings-section-header p {
+    margin: 5px 0 0;
+
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.85rem;
+}
+
+.settings-card {
+    padding: 24px;
+
+    background: var(--card, #ffffff);
+
+    border: 1px solid
+        var(--border, #e2e8f0);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+.settings-card-header {
+    margin-bottom: 22px;
+}
+
+.settings-card-header h3 {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.settings-card-header p {
+    margin: 5px 0 0;
+
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.8rem;
+}
+
+.settings-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.settings-preferences {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+}
+
+.settings-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid
+        var(--border, #e2e8f0);
+
+    cursor: pointer;
+}
+
+.settings-switch-row:first-child {
+    padding-top: 0;
+}
+
+.settings-switch-row:last-child {
+    padding-bottom: 0;
+
+    border-bottom: 0;
+}
+
+.settings-switch-row span {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.settings-switch-row strong {
+    font-size: 0.85rem;
+}
+
+.settings-switch-row small {
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.75rem;
+}
+
+/* ==========================================================
+   SWITCH
+========================================================== */
+
+.settings-switch-row input {
+    position: relative;
+
+    width: 42px;
+    height: 23px;
+
+    flex: 0 0 42px;
+
+    appearance: none;
+
+    border-radius: 999px;
+
+    background: #cbd5e1;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.settings-switch-row input::after {
+    content: "";
+
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.2s ease;
+}
+
+.settings-switch-row input:checked {
+    background: var(--primary, #7c3aed);
+}
+
+.settings-switch-row input:checked::after {
+    transform: translateX(19px);
+}
+
+/* ==========================================================
+   COMING SOON
+========================================================== */
+
+.settings-coming-soon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 350px;
+
+    padding: 40px;
+
+    background: var(--card, #ffffff);
+
+    border: 1px solid
+        var(--border, #e2e8f0);
+
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+.settings-coming-soon h2 {
+    margin: 0;
+
+    font-size: 1.25rem;
+}
+
+.settings-coming-soon p {
+    margin: 8px 0 0;
+
+    color: var(--muted-foreground, #64748b);
+}
+
+.settings-account-profile {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid
+        var(--border, #e2e8f0);
+}
+
+.settings-account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    flex: 0 0 72px;
+
+    border-radius: 50%;
+
+    background: rgba(124, 58, 237, 0.12);
+
+    color: var(--primary, #7c3aed);
+
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.settings-account-info {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 4px;
+}
+
+.settings-account-info strong {
+    font-size: 1rem;
+}
+
+.settings-account-info span {
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.8rem;
+}
+
+.settings-secondary-button {
+    margin-top: 6px;
+
+    padding: 7px 12px;
+
+    border: 1px solid
+        var(--border, #dbe2ea);
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: var(--foreground, #334155);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.settings-secondary-button:hover {
+    background: #f8fafc;
+
+    border-color:
+        var(--primary, #7c3aed);
+}
+
+.settings-security-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.settings-security-row > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.settings-security-row strong {
+    font-size: 0.9rem;
+}
+
+.settings-security-row small {
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.75rem;
+}
+
+/* ==========================================================
+   TEMA ESCURO - CONFIGURAÇÕES
+========================================================== */
+
+[data-eve-theme="dark"] .settings-card {
+    background: #15131F;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #F8FAFC;
+}
+
+[data-eve-theme="dark"] .settings-card h2,
+[data-eve-theme="dark"] .settings-card h3,
+[data-eve-theme="dark"] .settings-card h4 {
+    color: #F8FAFC;
+}
+
+[data-eve-theme="dark"] .settings-sidebar-header h2,
+[data-eve-theme="dark"] .settings-section-header h2 {
+    color: var(--text-primary);
+}
+
+[data-eve-theme="dark"] .settings-card p,
+[data-eve-theme="dark"] .settings-card small {
+    color: #94A3B8;
+}
+
+/* ==========================================================
+   MENU LATERAL DE CONFIGURAÇÕES
+========================================================== */
+
+[data-eve-theme="dark"] .settings-sidebar {
+    background: #15131F;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-eve-theme="dark"] .settings-sidebar h3 {
+    color: #F8FAFC;
+}
+
+[data-eve-theme="dark"] .settings-sidebar p {
+    color: #94A3B8;
+}
+
+[data-eve-theme="dark"] .settings-sidebar button,
+[data-eve-theme="dark"] .settings-sidebar a {
+    color: #CBD5E1;
+}
+
+[data-eve-theme="dark"] .settings-sidebar button:hover,
+[data-eve-theme="dark"] .settings-sidebar a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-eve-theme="dark"] .settings-sidebar .active {
+    background: rgba(124, 58, 237, 0.15);
+    color: #A78BFA;
+}
+
+[data-eve-theme="dark"] .settings-secondary-button {
+    background: #1B1827 !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-eve-theme="dark"] .settings-secondary-button:hover {
+    background: #211D2E !important;
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+@media (max-width: 600px) {
+    .settings-account-profile {
+        align-items: flex-start;
+    }
+
+    .settings-security-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 1000px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-sidebar-nav {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .settings-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-sidebar-nav {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+   IDENTIDADE VISUAL DA TELA DE CONFIGURAÇÕES
+========================================================== */
+
+.settings-page {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+}
+
+.settings-page::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    top: -18px;
+    right: -7%;
+    width: 76%;
+    height: 190px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse at 72% 4%, var(--primary-soft, rgba(124, 58, 237, 0.18)), transparent 58%);
+    mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+}
+
+.settings-waves {
+    position: absolute;
+    z-index: -1;
+    top: -18px;
+    right: -6%;
+    width: 80%;
+    height: 190px;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0.28;
+}
+
+.settings-page-header {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.settings-page-header h1 {
+    font-size: clamp(1.85rem, 2.3vw, 2.35rem);
+    letter-spacing: -0.035em;
+}
+
+.settings-page-header p {
+    font-size: 0.94rem;
+}
+
+.settings-layout {
+    grid-template-columns: minmax(270px, 0.38fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+}
+
+.settings-sidebar {
+    position: relative;
+    overflow: hidden;
+    height: auto;
+    min-height: 100%;
+    padding: 14px;
+    border-radius: 18px;
+}
+
+.settings-sidebar-header {
+    padding: 2px 8px 14px;
+    margin-bottom: 8px;
+}
+
+.settings-sidebar-header h2 {
+    font-size: 0.98rem;
+}
+
+.settings-sidebar-header p {
+    font-size: 0.78rem;
+}
+
+.settings-sidebar-nav {
+    gap: 6px;
+}
+
+.settings-nav-item {
+    min-height: 60px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+.settings-nav-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 11px;
+}
+
+.settings-nav-content {
+    gap: 4px;
+}
+
+.settings-nav-content strong {
+    font-size: 0.86rem;
+}
+
+.settings-nav-content small {
+    font-size: 0.72rem;
+}
+
+.settings-content {
+    min-width: 0;
+}
+
+.settings-section {
+    gap: 12px;
+}
+
+.settings-section-header h2 {
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+}
+
+.settings-section-header p {
+    font-size: 0.86rem;
+}
+
+.settings-page .settings-content .settings-card {
+    padding: calc(17px * var(--eve-density, 1));
+    border-radius: 16px;
+}
+
+.settings-page .settings-card-header-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.settings-page .settings-card-header-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border: 1px solid var(--primary, #7c3aed);
+    border-radius: 12px;
+    background: var(--primary-soft, rgba(124, 58, 237, 0.12));
+    color: var(--primary, #7c3aed);
+}
+
+.settings-page .appearance-theme-grid {
+    gap: 12px;
+}
+
+.settings-page .appearance-theme-preview {
+    height: 96px;
+}
+
+.settings-page .appearance-preview {
+    min-height: 220px;
+}
+
+.settings-form-grid {
+    gap: 12px 18px;
+}
+
+.settings-page .settings-form-grid .eve-form-label {
+    font-size: 0.84rem;
+}
+
+.settings-page .settings-form-grid .eve-input {
+    height: 42px;
+    padding-left: 14px;
+    border-radius: 11px;
+    font-size: 0.9rem;
+}
+
+.settings-page .settings-form-grid .eve-input-wrapper:has(.input-icon) .eve-input {
+    padding-left: 48px;
+}
+
+.settings-page .settings-form-grid .eve-select-wrapper select {
+    height: 42px;
+    border-radius: 11px;
+    font-size: 0.9rem;
+}
+
+.settings-preferences {
+    gap: 5px;
+}
+
+.settings-switch-row,
+.settings-switch-row:first-child,
+.settings-switch-row:last-child {
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+}
+
+.settings-switch-row strong {
+    font-size: 0.82rem;
+}
+
+.settings-switch-row small {
+    font-size: 0.72rem;
+}
+
+.settings-coming-soon {
+    min-height: 320px;
+    padding: 32px;
+    border-radius: 18px;
+}
+
+.settings-coming-soon-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 14px;
+    border: 1px solid var(--primary, #7c3aed);
+    border-radius: 18px;
+    background: var(--primary-soft, rgba(124, 58, 237, 0.12));
+    color: var(--primary, #7c3aed);
+}
+
+.settings-coming-soon-label {
+    color: var(--primary, #7c3aed);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.settings-coming-soon h2 {
+    margin-top: 8px;
+    font-size: 1.3rem;
+}
+
+.settings-coming-soon p {
+    max-width: 360px;
+    line-height: 1.6;
+}
+
+[data-eve-theme="dark"] .settings-page::before {
+    opacity: 1;
+}
+
+[data-eve-theme="dark"] .settings-waves {
+    opacity: 0.78;
+}
+
+[data-eve-theme="dark"] .settings-page-header h1,
+[data-eve-theme="dark"] .settings-section-header h2 {
+    color: #f8fafc;
+}
+
+[data-eve-theme="dark"] .settings-page-header p,
+[data-eve-theme="dark"] .settings-section-header p {
+    color: #cbd5e1;
+}
+
+[data-eve-theme="dark"] .settings-sidebar,
+[data-eve-theme="dark"] .settings-page .settings-content .settings-card,
+[data-eve-theme="dark"] .settings-coming-soon {
+    border-color: rgba(168, 85, 247, 0.28);
+    border-color: color-mix(in srgb, var(--primary, #7c3aed) 28%, transparent);
+    background: linear-gradient(145deg, rgba(25, 19, 43, 0.97), rgba(15, 13, 23, 0.98));
+    box-shadow: 0 16px 42px rgba(5, 3, 15, 0.24);
+    color: #f8fafc;
+}
+
+[data-eve-theme="dark"] .settings-sidebar-header {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-eve-theme="dark"] .settings-sidebar-header h2,
+[data-eve-theme="dark"] .settings-nav-content strong,
+[data-eve-theme="dark"] .settings-card-header h3,
+[data-eve-theme="dark"] .settings-switch-row strong {
+    color: #f8fafc;
+}
+
+[data-eve-theme="dark"] .settings-sidebar-header p,
+[data-eve-theme="dark"] .settings-nav-content small,
+[data-eve-theme="dark"] .settings-card-header p,
+[data-eve-theme="dark"] .settings-switch-row small,
+[data-eve-theme="dark"] .settings-coming-soon p {
+    color: #b8c0d4;
+}
+
+[data-eve-theme="dark"] .settings-nav-item {
+    border-color: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+}
+
+[data-eve-theme="dark"] .settings-nav-item:hover {
+    border-color: var(--primary, #7c3aed);
+    background: var(--primary-soft, rgba(124, 58, 237, 0.12));
+}
+
+[data-eve-theme="dark"] .settings-nav-item.active {
+    border-color: var(--primary, #7c3aed);
+    background: linear-gradient(115deg, var(--primary, #7c3aed), rgba(0, 0, 0, 0.32));
+    box-shadow: 0 8px 24px var(--primary-soft, rgba(124, 58, 237, 0.2));
+    color: #ffffff;
+}
+
+[data-eve-theme="dark"] .settings-nav-icon {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.06);
+    color: #d8ccf4;
+}
+
+[data-eve-theme="dark"] .settings-nav-item.active .settings-nav-icon {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+[data-eve-theme="dark"] .settings-page .settings-card-header-icon,
+[data-eve-theme="dark"] .settings-coming-soon-icon {
+    border-color: rgba(192, 132, 252, 0.48);
+    background: linear-gradient(145deg, var(--primary, #7c3aed), rgba(0, 0, 0, 0.3));
+    box-shadow: 0 8px 24px var(--primary-soft, rgba(124, 58, 237, 0.25));
+    color: #ffffff;
+}
+
+[data-eve-theme="dark"] .settings-page .settings-switch-row {
+    border-color: rgba(255, 255, 255, 0.09);
+    background: rgba(12, 10, 20, 0.3);
+}
+
+@media (max-width: 1000px) {
+    .settings-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settings-sidebar {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .settings-page-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .settings-sidebar-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settings-nav-item {
+        min-height: 50px;
+        gap: 7px;
+        padding: 6px;
+    }
+
+    .settings-nav-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .settings-nav-content small {
+        display: none;
+    }
+
+    .settings-page .settings-content .settings-card {
+        padding: 15px;
+    }
+
+    .settings-page .settings-card-header-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .settings-coming-soon {
+        min-height: 320px;
+        padding: 28px 20px;
+    }
+}

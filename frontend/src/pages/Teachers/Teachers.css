@@ -1,13 +1,119 @@
-.student-table {
-  background: var(--card);
+.teachers-page {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+}
 
-  border: 1px solid var(--border);
+.teachers-table-panel {
+  --eve-table-bg: #151321;
+  --eve-table-surface: #1C192A;
+  --eve-table-border: rgba(226, 211, 255, 0.1);
+  --eve-table-text: #F5F2F8;
+  --eve-table-chrome-text: #F8F5FC;
+  --eve-table-muted: #B0A8BD;
+  --eve-table-primary: var(--primary);
+  --eve-table-primary-soft: color-mix(in srgb, var(--primary) 14%, transparent);
 
-  border-radius: 16px;
-
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
+  background: linear-gradient(150deg, #191627, #13111E 75%);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(6, 3, 18, 0.22);
+}
 
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+.teachers-table-panel .eve-table {
+  overflow: hidden;
+  background: var(--eve-table-bg);
+  border: 0;
+  border-radius: 11px;
+  box-shadow: none;
+}
 
-  margin-top: 24px;
+.teachers-table-panel .eve-table-toolbar {
+  min-height: 35px;
+  padding: 0 14px;
+  background: #1C192A;
+}
+
+.teachers-table-panel .eve-table-toolbar-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teachers-table-panel .eve-table-toolbar-action {
+  width: 30px;
+  height: 30px;
+}
+
+.teachers-table-panel .eve-table-toolbar-divider {
+  height: 20px;
+  margin: 0 5px;
+}
+
+.teachers-table-panel .eve-table-head {
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.teachers-table-panel .eve-table-head-label {
+  font-size: 9px;
+}
+
+.teachers-table-panel .eve-table-row {
+  gap: 11px;
+  padding: 0 12px;
+}
+
+.teachers-table-panel .eve-table-cell {
+  min-height: 36px;
+  padding: 0 3px;
+  font-size: 10px;
+}
+
+.teachers-table-panel .eve-table-pagination {
+  min-height: 42px;
+  padding: 6px 14px;
+  background: #1C192A;
+}
+
+.teachers-table-panel .eve-table-pagination-info {
+  font-size: 10px;
+}
+
+.teachers-table-panel .eve-table-pagination-pages button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.teachers-table-panel .eve-table-pagination-size {
+  width: 130px;
+}
+
+.teachers-table-panel .eve-table-pagination-size .eve-select-wrapper select {
+  height: 29px;
+  padding-left: 9px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+@media (max-width: 620px) {
+  .teachers-table-panel .eve-table-toolbar {
+    padding: 0 9px;
+  }
+
+  .teachers-table-panel .eve-table-row {
+    gap: 7px;
+    padding: 0 8px;
+  }
+
+  .teachers-table-panel .eve-table-pagination {
+    padding: 8px;
+  }
 }

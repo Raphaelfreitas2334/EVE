@@ -3,7 +3,7 @@ import "./Panel.css";
 import type { ReactNode } from "react";
 
 interface PanelProps {
-  title: string;
+  title: ReactNode;
   children: ReactNode;
 }
 

@@ -17,6 +17,8 @@ const AttendanceTrendChart = ({
     data,
 
 }: AttendanceTrendChartProps) => {
+    const primaryColor =
+        getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#6D28D9";
 
     return (
 
@@ -26,13 +28,11 @@ const AttendanceTrendChart = ({
 
             data={data.map(item => item.value)}
 
-            colors={[
+            colors={[primaryColor]}
 
-                "#6D28D9",
+            gridColor="rgba(216, 197, 255, .14)"
 
-            ]}
-
-            height={320}
+            height={205}
 
             unit="%"
 

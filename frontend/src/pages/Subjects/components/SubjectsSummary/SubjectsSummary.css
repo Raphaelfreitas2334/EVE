@@ -18,11 +18,11 @@
 
     padding: 16px;
 
-    border: 1px solid #ECEEF2;
+    border: 1px solid var(--border);
 
     border-radius: 14px;
 
-    background: #FFFFFF;
+    background: var(--card);
 
     transition: .25s ease;
 
@@ -60,7 +60,7 @@
 
     font-weight: 700;
 
-    color: #111827;
+    color: var(--text-primary);
 
 }
 
@@ -68,6 +68,6 @@
 
     font-size: .85rem;
 
-    color: #6B7280;
+    color: var(--text-secondary);
 
 }

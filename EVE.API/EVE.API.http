@@ -1,0 +1,11 @@
+@EVE.API_HostAddress = http://localhost:5250
+
+GET {{EVE.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{EVE.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

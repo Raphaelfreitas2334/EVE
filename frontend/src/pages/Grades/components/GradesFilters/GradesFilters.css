@@ -1,65 +1,170 @@
 .grades-filters {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 20px;
-
-    flex-wrap: wrap;
-
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--primary) 25%, transparent), transparent 48%),
+    linear-gradient(125deg, #211432, #171220 80%);
+  border: 1px solid color-mix(in srgb, var(--primary) 80%, #39244B);
+  border-radius: 12px;
+  box-shadow: 0 8px 23px rgba(8, 3, 22, .2);
 }
 
-.grades-filters-left {
-
-    flex: 1;
-
-    min-width: 260px;
-
+.grades-filters-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-.grades-filters-right {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    flex-wrap: wrap;
-
+.grades-filters-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  color: #F4DEFF;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 90%, #B12EFF), #390D74);
+  border: 1px solid color-mix(in srgb, var(--primary) 72%, #EAC9FF);
+  border-radius: 9px;
 }
 
-.grades-filters-right>* {
-
-    flex-shrink: 0;
-
+.grades-filters-heading h2 {
+  margin: 0;
+  color: #F9F6FD;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
 }
 
-@media (max-width: 992px) {
+.grades-filters-heading p {
+  margin: 2px 0 0;
+  color: #D1C8DC;
+  font-size: 10px;
+  line-height: 1.3;
+}
 
-    .grades-filters {
+.grades-filters-fields {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.35fr) repeat(4, minmax(85px, .8fr)) auto;
+  align-items: end;
+  gap: 10px;
+}
 
-        flex-direction: column;
+.grades-filter-search,
+.grades-filter-select {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
 
-        align-items: stretch;
+.grades-filter-search > label,
+.grades-filter-select .eve-form-label {
+  min-height: 13px;
+  margin: 0;
+  color: #F1EAF8;
+  font-size: 9px;
+  font-weight: 650;
+}
 
-    }
+.grades-filters .eve-search {
+  height: 34px;
+  padding: 0 9px;
+  background: rgba(24, 17, 37, .97);
+  border-color: rgba(190, 158, 228, .34);
+  border-radius: 8px;
+}
 
-    .grades-filters-left {
+.grades-filters .eve-search input {
+  color: #FAF7FF;
+  font-size: 10px;
+}
 
-        width: 100%;
+.grades-filters .eve-search input::placeholder {
+  color: #AFA5BE;
+  opacity: 1;
+}
 
-    }
+.grades-filters .eve-search .search-icon {
+  width: 15px;
+  height: 15px;
+  color: #B9ADCE;
+}
 
-    .grades-filters-right {
+.grades-filter-select .eve-form-field {
+  gap: 5px;
+}
 
-        width: 100%;
+.grades-filters .eve-select-wrapper select {
+  height: 34px;
+  padding: 0 26px 0 10px;
+  color: #FAF7FF;
+  background: rgba(24, 17, 37, .97);
+  border-color: rgba(190, 158, 228, .34);
+  border-radius: 8px;
+  font-size: 10px;
+}
 
-        justify-content: flex-start;
+.grades-filters .eve-select-wrapper select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 24%, transparent);
+}
 
-    }
+.grades-filters .eve-select-wrapper select option {
+  color: #FAF7FF;
+  background: #1B1628;
+}
 
+.grades-filters .eve-select-icon {
+  right: 7px;
+  width: 14px;
+  height: 14px;
+  color: color-mix(in srgb, var(--primary) 80%, #E5B5FF);
+}
+
+.grades-filters .grades-clear-filters {
+  height: 34px;
+  min-width: 112px;
+  padding: 0 10px;
+  color: #FFFFFF;
+  background: color-mix(in srgb, var(--primary) 18%, #211632);
+  border-color: color-mix(in srgb, var(--primary) 78%, #DDAEFF);
+  border-radius: 8px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.grades-filters .grades-clear-filters:hover {
+  background: color-mix(in srgb, var(--primary) 32%, #211632);
+}
+
+@media (max-width: 920px) {
+  .grades-filters-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grades-filter-search {
+    grid-column: span 2;
+  }
+
+  .grades-clear-filters {
+    grid-column: span 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .grades-filters-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grades-filter-search,
+  .grades-clear-filters {
+    grid-column: 1 / -1;
+  }
+
+  .grades-clear-filters {
+    justify-self: stretch;
+  }
 }

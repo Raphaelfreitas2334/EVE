@@ -20,7 +20,8 @@
 
 .eve-modal{
 
-    background:white;
+    background:var(--card);
+    color:var(--text-primary);
 
     border-radius:24px;
 
@@ -106,7 +107,7 @@
 
 .modal-close:hover{
 
-    background:#F4F4F8;
+    background:var(--surface-hover);
 
 }
 

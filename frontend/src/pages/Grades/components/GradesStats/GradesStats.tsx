@@ -1,130 +1,79 @@
 import "./GradesStats.css";
 
-import {
-    Activity,
-    Award,
-    CheckCircle,
-    GraduationCap,
-} from "lucide-react";
-
-import EveMetricCard from "../../../../components/UI/MetricCard/EveMetricCard";
+import { Activity, ArrowUpRight, Award, CheckCircle2, GraduationCap } from "lucide-react";
 
 interface GradesStatsProps {
-
-    stats: {
-
-        totalStudents: number;
-
-        averageGrade: number;
-
-        approvedStudents: number;
-
-        recoveryStudents: number;
-
-        highestGrade: number;
-
-    };
-
+  stats: {
+    totalStudents: number;
+    averageGrade: number;
+    approvedStudents: number;
+    recoveryStudents: number;
+    highestGrade: number;
+  };
 }
 
-const GradesStats = ({
-    stats,
-}: GradesStatsProps) => {
+const GradesStats = ({ stats }: GradesStatsProps) => {
+  const approvedPercentage = stats.totalStudents === 0
+    ? 0
+    : (stats.approvedStudents / stats.totalStudents) * 100;
 
-    return (
+  const cards = [
+    {
+      title: "Média Geral",
+      value: stats.averageGrade.toFixed(1),
+      description: "média dos alunos",
+      icon: <Activity size={20} />,
+      tone: "primary",
+      trend: `+ ${stats.averageGrade.toFixed(1)}`,
+      points: "0,25 15,21 28,22 43,15 56,17 70,10 83,12 100,3",
+    },
+    {
+      title: "Alunos Aprovados",
+      value: stats.approvedStudents.toLocaleString("pt-BR"),
+      description: `${approvedPercentage.toFixed(1)}% dos alunos`,
+      icon: <CheckCircle2 size={20} />,
+      tone: "success",
+      points: "0,24 14,21 28,22 43,14 56,17 70,9 84,11 100,3",
+    },
+    {
+      title: "Em Recuperação",
+      value: stats.recoveryStudents.toLocaleString("pt-BR"),
+      description: `${stats.recoveryStudents} precisam de atenção`,
+      icon: <Award size={20} />,
+      tone: "warning",
+      points: "0,25 14,22 28,23 43,15 56,18 70,11 84,12 100,4",
+    },
+    {
+      title: "Maior Média",
+      value: stats.highestGrade.toFixed(1),
+      description: "Maior média encontrada",
+      icon: <GraduationCap size={20} />,
+      tone: "info",
+      points: "0,24 14,22 28,23 43,15 56,17 70,10 84,11 100,3",
+    },
+  ];
 
-        <section className="grades-stats">
-
-            <EveMetricCard
-
-                title="Média Geral"
-
-                value={stats.averageGrade.toFixed(1)}
-
-                icon={<Activity size={22} />}
-
-                iconBackground="#EEF2FF"
-
-                iconColor="#6D28D9"
-
-                trend={{
-
-                    value: stats.averageGrade.toFixed(1),
-
-                    color: "success",
-
-                    description: "média dos alunos",
-
-                }}
-
-            />
-
-            <EveMetricCard
-
-                title="Alunos Aprovados"
-
-                value={stats.approvedStudents.toLocaleString("pt-BR")}
-
-                icon={<CheckCircle size={22} />}
-
-                iconBackground="#ECFDF5"
-
-                iconColor="#10B981"
-
-                subtitle={`${stats.totalStudents === 0
-                    ? 0
-                    : (
-                        stats.approvedStudents /
-                        stats.totalStudents *
-                        100
-                    ).toFixed(1)}% dos alunos`}
-
-            />
-
-            <EveMetricCard
-
-                title="Em Recuperação"
-
-                value={stats.recoveryStudents.toLocaleString("pt-BR")}
-
-                icon={<Award size={22} />}
-
-                iconBackground="#FEF3C7"
-
-                iconColor="#F59E0B"
-
-                trend={{
-
-                    value: stats.recoveryStudents.toLocaleString("pt-BR"),
-
-                    color: "warning",
-
-                    description: "precisam de atenção",
-
-                }}
-
-            />
-
-            <EveMetricCard
-
-                title="Maior Média"
-
-                value={stats.highestGrade.toFixed(1)}
-
-                icon={<GraduationCap size={22} />}
-
-                iconBackground="#EFF6FF"
-
-                iconColor="#2563EB"
-
-                subtitle="Maior média encontrada"
-
-            />
-
-        </section>
-
-    );
-
+  return (
+    <section className="grades-stats" aria-label="Indicadores de notas">
+      {cards.map((card) => (
+        <article className={`grades-stat-card ${card.tone}`} key={card.title}>
+          <div className="grades-stat-icon" aria-hidden="true">{card.icon}</div>
+          <h2>{card.title}</h2>
+          <strong className="grades-stat-value">{card.value}</strong>
+          {card.trend && (
+            <span className="grades-stat-trend">
+              <ArrowUpRight size={14} />
+              {card.trend}
+            </span>
+          )}
+          <p>{card.description}</p>
+          <svg className="grades-stat-sparkline" viewBox="0 0 100 28" aria-hidden="true">
+            <polyline points={card.points} />
+          </svg>
+        </article>
+      ))}
+    </section>
+  );
 };
 
 export default GradesStats;

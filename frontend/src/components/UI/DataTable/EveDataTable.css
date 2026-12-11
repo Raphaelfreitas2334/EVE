@@ -72,6 +72,93 @@
     background: var(--eve-hover-color, #eeeeee);
 }
 
+.eve-data-table-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    align-items: end;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--eve-table-border, rgba(255, 255, 255, .12));
+    background: var(--eve-table-surface, #1B1827);
+}
+
+.eve-data-table-filter {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--eve-table-chrome-text, #F8FAFC);
+    font-size: 12px;
+}
+
+.eve-data-table-filter > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.eve-data-table-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--eve-table-border, rgba(255, 255, 255, .16));
+    border-radius: 7px;
+    background: var(--eve-table-surface, #1B1827);
+    color: var(--eve-table-chrome-text, #F8FAFC);
+    font: inherit;
+}
+
+.eve-data-table-filter option {
+    background: #1B1827;
+    color: #F8FAFC;
+}
+
+.eve-data-table-filters > button {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--eve-table-border, rgba(255, 255, 255, .16));
+    border-radius: 7px;
+    background: transparent;
+    color: var(--eve-table-chrome-text, #F8FAFC);
+    font: inherit;
+    cursor: pointer;
+}
+
+.eve-data-table-filters > button:hover {
+    border-color: var(--eve-table-primary, #A78BFA);
+    color: var(--eve-table-primary, #A78BFA);
+}
+
+.eve-data-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.eve-data-table-sort svg {
+    flex: 0 0 auto;
+    color: var(--eve-table-muted, #94A3B8);
+}
+
+.eve-data-table-sort:hover svg,
+.eve-table-head-sorted .eve-data-table-sort svg {
+    color: var(--eve-table-primary, #A78BFA);
+}
+
+.eve-data-table-sort:focus-visible {
+    outline: 2px solid var(--eve-table-primary, #A78BFA);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
 @media (max-width: 768px) {
     .eve-data-table-search {
         width: 100%;

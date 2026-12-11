@@ -1,8 +1,8 @@
 .eve-stat-card {
 
-    background: #FFFFFF;
+    background: var(--card);
 
-    border: 1px solid #ECEEF2;
+    border: 1px solid var(--border);
 
     border-radius: 18px;
 
@@ -54,7 +54,7 @@
 
     font-size: .90rem;
 
-    color: #6B7280;
+    color: var(--text-secondary);
 
     font-weight: 500;
 
@@ -68,7 +68,7 @@
 
     font-weight: 700;
 
-    color: #111827;
+    color: var(--text-primary);
 
     line-height: 1;
 
@@ -80,7 +80,7 @@
 
     font-size: .88rem;
 
-    color: #6B7280;
+    color: var(--text-secondary);
 
     line-height: 1.4;
 
@@ -132,6 +132,6 @@
 
 .stat-trend span {
 
-    color: #6B7280;
+    color: var(--text-secondary);
 
 }

@@ -3,6 +3,9 @@ import "./EveDataTable.css";
 import {
     Columns3,
     Download,
+    ArrowDown,
+    ArrowUp,
+    ArrowUpDown,
     ListFilter,
     PanelsTopLeft,
     Redo2,
@@ -50,6 +53,8 @@ const EveDataTable = <
 
     rows,
 
+    allRows,
+
     table,
 
     hoverRows = true,
@@ -79,25 +84,10 @@ const EveDataTable = <
        COLUNAS INICIAIS
     ============================================================ */
 
-    const initialVisibleColumnKeys =
-        useMemo(
-
-            () =>
-                columns
-                    .filter(
-                        column =>
-                            !column.hidden,
-                    )
-                    .map(
-                        column =>
-                            String(
-                                column.key,
-                            ),
-                    ),
-
-            [columns],
-
-        );
+    const initialVisibleColumnKeys = columns
+        .filter((column) => !column.hidden)
+        .map((column) => String(column.key));
+    const initialVisibleColumnSignature = JSON.stringify(initialVisibleColumnKeys);
 
 
     /* ============================================================
@@ -121,6 +111,13 @@ const EveDataTable = <
         setSearchOpen,
     ] = useState(false);
 
+    const [columnFilters, setColumnFilters] = useState<Record<string, string>>({});
+    const [filtersOpen, setFiltersOpen] = useState(false);
+    const [sortState, setSortState] = useState<{
+        key: string;
+        direction: "asc" | "desc";
+    } | null>(null);
+
 
     /* ============================================================
        SINCRONIZAÇÃO
@@ -129,11 +126,11 @@ const EveDataTable = <
     useEffect(() => {
 
         setVisibleColumnKeys(
-            initialVisibleColumnKeys,
+            JSON.parse(initialVisibleColumnSignature) as string[],
         );
 
     }, [
-        initialVisibleColumnKeys,
+        initialVisibleColumnSignature,
     ]);
 
 
@@ -165,47 +162,108 @@ const EveDataTable = <
     PESQUISA GLOBAL
     ============================================================ */
 
+    const sourceRows = allRows ?? rows;
+
+    const filterableColumns = useMemo(
+        () => columns.filter((column) =>
+            sourceRows.some((row) => {
+                const value = (row as Record<string, unknown>)[String(column.key)];
+                return value !== null && value !== undefined &&
+                    ["string", "number", "boolean"].includes(typeof value);
+            }),
+        ),
+        [columns, sourceRows],
+    );
+
     const filteredRows = useMemo(() => {
+        const normalizedSearch = searchTerm.trim().toLocaleLowerCase("pt-BR");
 
-        const normalizedSearch = searchTerm
-            .trim()
-            .toLocaleLowerCase("pt-BR");
+        return sourceRows.filter((row) => {
+            const record = row as Record<string, unknown>;
+            const matchesSearch = !normalizedSearch || columns.some((column) => {
+                const value = record[String(column.key)];
+                return value !== null && value !== undefined &&
+                    String(value).trim().toLocaleLowerCase("pt-BR").includes(normalizedSearch);
+            });
+            const matchesColumnFilters = Object.entries(columnFilters).every(
+                ([key, selectedValue]) =>
+                    !selectedValue || String(record[key] ?? "") === selectedValue,
+            );
 
-        if (!normalizedSearch) {
-            return rows;
+            return matchesSearch && matchesColumnFilters;
+        });
+    }, [sourceRows, columns, searchTerm, columnFilters]);
+
+    const sortedRows = useMemo(() => {
+        if (!sortState) {
+            return filteredRows;
         }
 
-        return rows.filter(row => {
+        const { key, direction } = sortState;
+        const multiplier = direction === "asc" ? 1 : -1;
 
-            const record =
-                row as Record<string, unknown>;
+        return [...filteredRows].sort((left, right) => {
+            const leftValue = (left as Record<string, unknown>)[key];
+            const rightValue = (right as Record<string, unknown>)[key];
 
-            return visibleColumns.some(column => {
+            if (typeof leftValue === "number" && typeof rightValue === "number") {
+                return (leftValue - rightValue) * multiplier;
+            }
 
-                const value =
-                    record[String(column.key)];
-
-                if (
-                    value === null ||
-                    value === undefined
-                ) {
-                    return false;
-                }
-
-                return String(value)
-                    .trim()
-                    .toLocaleLowerCase("pt-BR")
-                    .includes(normalizedSearch);
-
-            });
-
+            return String(leftValue ?? "").localeCompare(
+                String(rightValue ?? ""),
+                "pt-BR",
+                { numeric: true, sensitivity: "base" },
+            ) * multiplier;
         });
+    }, [filteredRows, sortState]);
 
-    }, [
-        rows,
-        visibleColumns,
-        searchTerm,
-    ]);
+    const pageSize = table?.pageSize ?? Math.max(filteredRows.length, 1);
+    const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    const currentPage = Math.min(table?.currentPage ?? 1, totalPages);
+    const pageStart = (currentPage - 1) * pageSize;
+    const displayedRows = allRows && table
+        ? sortedRows.slice(pageStart, pageStart + pageSize)
+        : sortedRows;
+
+    const displayedTable = table && allRows
+        ? {
+            ...table,
+            rows: displayedRows,
+            currentPage,
+            totalPages,
+            totalItems: filteredRows.length,
+            startItem: filteredRows.length === 0 ? 0 : pageStart + 1,
+            endItem: Math.min(pageStart + pageSize, filteredRows.length),
+            hasPrevious: currentPage > 1,
+            hasNext: currentPage < totalPages,
+        }
+        : table;
+
+    const resetPagination = () => {
+        if (table?.currentPage !== 1) {
+            table?.setCurrentPage(1);
+        }
+    };
+
+    const handleColumnFilterChange = (key: string, value: string) => {
+        setColumnFilters((current) => ({ ...current, [key]: value }));
+        resetPagination();
+    };
+
+    const handleClearTableFilters = () => {
+        setColumnFilters({});
+        setSearchTerm("");
+        resetPagination();
+    };
+
+    const handleSort = (key: string) => {
+        setSortState((current) => ({
+            key,
+            direction: current?.key === key && current.direction === "asc" ? "desc" : "asc",
+        }));
+        resetPagination();
+    };
 
 
     /* ============================================================
@@ -389,7 +447,7 @@ const EveDataTable = <
     const handleExportCsv = () => {
 
         if (
-            rows.length === 0 ||
+            filteredRows.length === 0 ||
             visibleColumns.length === 0
         ) {
             return;
@@ -426,7 +484,7 @@ const EveDataTable = <
 
 
         const body =
-            rows.map(
+            filteredRows.map(
                 row => {
 
                     const record =
@@ -537,7 +595,7 @@ const EveDataTable = <
 
             label: "Colunas",
 
-            active: false,
+            active: initialVisibleColumnSignature !== JSON.stringify(visibleColumnKeys),
         },
 
         {
@@ -545,7 +603,9 @@ const EveDataTable = <
 
             label: "Filtros",
 
-            disabled: true,
+            active: filtersOpen || Object.values(columnFilters).some(Boolean),
+
+            onClick: () => setFiltersOpen((previous) => !previous),
         },
 
         {
@@ -569,7 +629,7 @@ const EveDataTable = <
                 handleExportCsv,
 
             disabled:
-                rows.length === 0,
+                filteredRows.length === 0,
         },
 
         {
@@ -584,6 +644,8 @@ const EveDataTable = <
                     previous => !previous,
                 );
             },
+
+            active: searchOpen || Boolean(searchTerm),
 
             disabled: false,
         },
@@ -643,12 +705,10 @@ const EveDataTable = <
                                 <input
                                     type="search"
                                     value={searchTerm}
-                                    onChange={
-                                        event =>
-                                            setSearchTerm(
-                                                event.target.value,
-                                            )
-                                    }
+                                    onChange={event => {
+                                        setSearchTerm(event.target.value);
+                                        resetPagination();
+                                    }}
                                     placeholder="Pesquisar..."
                                     aria-label="Pesquisar registros"
                                     autoFocus
@@ -657,9 +717,10 @@ const EveDataTable = <
                                 {searchTerm && (
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setSearchTerm("")
-                                        }
+                                        onClick={() => {
+                                            setSearchTerm("");
+                                            resetPagination();
+                                        }}
                                         aria-label="Limpar pesquisa"
                                     >
                                         ×
@@ -767,12 +828,10 @@ const EveDataTable = <
                                 value={
                                     searchTerm
                                 }
-                                onChange={
-                                    event =>
-                                        setSearchTerm(
-                                            event.target.value,
-                                        )
-                                }
+                                onChange={event => {
+                                    setSearchTerm(event.target.value);
+                                    resetPagination();
+                                }}
                                 placeholder="Pesquisar..."
                                 aria-label="Pesquisar registros"
                                 autoFocus
@@ -782,9 +841,10 @@ const EveDataTable = <
 
                                 <button
                                     type="button"
-                                    onClick={() =>
-                                        setSearchTerm("")
-                                    }
+                                    onClick={() => {
+                                        setSearchTerm("");
+                                        resetPagination();
+                                    }}
                                     aria-label="Limpar pesquisa"
                                 >
                                     ×
@@ -797,6 +857,36 @@ const EveDataTable = <
                     )}
 
                 </EveTableToolbar>
+
+                {filtersOpen && (
+                    <div className="eve-data-table-filters">
+                        {filterableColumns.map((column) => {
+                            const key = String(column.key);
+                            const options = Array.from(new Set(sourceRows.map((row) => {
+                                const value = (row as Record<string, unknown>)[key];
+                                return value === null || value === undefined ? "" : String(value);
+                            }).filter((value) => value !== ""))).sort((left, right) => left.localeCompare(right, "pt-BR"));
+
+                            return (
+                                <label className="eve-data-table-filter" key={key}>
+                                    <span>{column.title}</span>
+                                    <select
+                                        value={columnFilters[key] ?? ""}
+                                        onChange={(event) => handleColumnFilterChange(key, event.target.value)}
+                                    >
+                                        <option value="">Todos</option>
+                                        {options.map((option) => (
+                                            <option key={option} value={option}>{option}</option>
+                                        ))}
+                                    </select>
+                                </label>
+                            );
+                        })}
+                        <button type="button" onClick={handleClearTableFilters}>
+                            Limpar filtros
+                        </button>
+                    </div>
+                )}
 
 
                 {/* ==================================================
@@ -816,31 +906,44 @@ const EveDataTable = <
 
                     >
 
-                        {finalColumns.map(
-                            column => (
+                        {finalColumns.map((column) => {
+                            const key = String(column.key);
+                            const canSort = column.key !== "__actions" &&
+                                column.sortable !== false &&
+                                typeof column.title === "string" &&
+                                filterableColumns.some((item) => String(item.key) === key);
+                            const sortDirection = sortState?.key === key
+                                ? sortState.direction
+                                : undefined;
+                            const isSorted = sortDirection !== undefined;
 
+                            return (
                                 <EveTableHead
-
-                                    key={
-                                        String(
-                                            column.key,
-                                        )
-                                    }
-
-                                    align={
-                                        column.align
-                                    }
-
+                                    key={key}
+                                    align={column.align}
+                                    className={isSorted ? "eve-table-head-sorted" : ""}
                                 >
-
-                                    {
-                                        column.title
-                                    }
-
+                                    {canSort ? (
+                                        <button
+                                            type="button"
+                                            className="eve-data-table-sort"
+                                            onClick={() => handleSort(key)}
+                                            aria-label={`Ordenar por ${column.title}`}
+                                            aria-sort={sortDirection === "asc"
+                                                ? "ascending"
+                                                : sortDirection === "desc" ? "descending" : "none"}
+                                        >
+                                            <span>{column.title}</span>
+                                            {isSorted
+                                                ? sortDirection === "asc"
+                                                    ? <ArrowUp size={14} aria-hidden="true" />
+                                                    : <ArrowDown size={14} aria-hidden="true" />
+                                                : <ArrowUpDown size={14} aria-hidden="true" />}
+                                        </button>
+                                    ) : column.title}
                                 </EveTableHead>
-
-                            ),
-                        )}
+                            );
+                        })}
 
                     </EveTableRow>
 
@@ -853,7 +956,7 @@ const EveDataTable = <
 
                 <EveTableBody>
 
-                    {filteredRows.length === 0 ? (
+                    {displayedRows.length === 0 ? (
 
                         <EmptyState
 
@@ -877,7 +980,7 @@ const EveDataTable = <
 
                     ) : (
 
-                        filteredRows.map(
+                        displayedRows.map(
                             (
                                 row,
                                 index,
@@ -995,9 +1098,7 @@ const EveDataTable = <
 
                     <TablePagination
 
-                        table={
-                            table
-                        }
+                        table={displayedTable ?? table}
 
                     />
 

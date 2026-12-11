@@ -1,6 +1,6 @@
 import "./TeacherTable.css";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpDown } from "lucide-react";
 
 import EveBadge from "../../../../components/UI/Badge";
@@ -22,6 +22,10 @@ const TeacherTable = ({ teachers }: TeachersTableProps) => {
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
     const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [teachers]);
 
     const sortedTeachers = useMemo(() => {
         return [...teachers].sort((a, b) => {
@@ -83,7 +87,7 @@ const TeacherTable = ({ teachers }: TeachersTableProps) => {
                     <ArrowUpDown size={14} />
                 </button>
             ),
-            width: "minmax(280px, 2fr)",
+            width: "minmax(240px, 2fr)",
             render: (teacher) => (
                 <div className="teacher-table-identity">
                     <div className="teacher-table-avatar">
@@ -100,24 +104,24 @@ const TeacherTable = ({ teachers }: TeachersTableProps) => {
         {
             key: "discipline",
             title: "DISCIPLINA",
-            width: "minmax(160px, 1.2fr)",
+            width: "minmax(140px, 1.2fr)",
         },
         {
             key: "category",
             title: "CATEGORIA",
-            width: "130px",
+            width: "100px",
         },
         {
             key: "workload",
             title: "CARGA HORÁRIA",
-            width: "130px",
+            width: "105px",
             align: "center",
             render: (teacher) => `${teacher.workload}h`,
         },
         {
             key: "status",
             title: "STATUS",
-            width: "120px",
+            width: "95px",
             align: "center",
             render: (teacher) => (
                 <EveBadge variant={getStatusVariant(teacher.status)}>
@@ -154,6 +158,7 @@ const TeacherTable = ({ teachers }: TeachersTableProps) => {
                 rowKey="id"
                 columns={columns}
                 rows={pageRows}
+                allRows={sortedTeachers}
                 table={table}
                 hoverRows
                 actions={(teacher) => (
@@ -162,7 +167,7 @@ const TeacherTable = ({ teachers }: TeachersTableProps) => {
                     />
                 )}
                 actionsTitle="AÇÕES"
-                actionsWidth="72px"
+                actionsWidth="56px"
                 emptyTitle="Nenhum professor encontrado"
                 emptyDescription="Não há professores cadastrados para exibir."
             />

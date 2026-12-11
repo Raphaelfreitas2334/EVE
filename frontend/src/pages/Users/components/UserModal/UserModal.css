@@ -1,0 +1,156 @@
+.user-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    backdrop-filter: blur(4px);
+}
+
+.user-modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: calc(100vh - 48px);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--card, #ffffff);
+    color: var(--foreground, #111827);
+
+    border: 1px solid
+        var(--border, rgba(15, 23, 42, 0.08));
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.25);
+}
+
+.user-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid
+        var(--border, rgba(15, 23, 42, 0.08));
+}
+
+.user-modal-header h2 {
+    margin: 0;
+
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.user-modal-header p {
+    margin: 6px 0 0;
+
+    color: var(--muted-foreground, #64748b);
+
+    font-size: 0.875rem;
+}
+
+.user-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--muted-foreground, #64748b);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.user-modal-close:hover {
+    background: var(
+        --background-secondary,
+        #f1f5f9
+    );
+
+    color: var(--foreground, #111827);
+}
+
+.user-modal-body {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    overflow-y: auto;
+}
+
+.user-modal-field-full {
+    width: 100%;
+}
+
+.user-modal-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+.user-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding: 20px 24px;
+
+    border-top: 1px solid
+        var(--border, rgba(15, 23, 42, 0.08));
+}
+
+@media (max-width: 600px) {
+    .user-modal-overlay {
+        padding: 12px;
+    }
+
+    .user-modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .user-modal-footer button {
+        width: 100%;
+    }
+}

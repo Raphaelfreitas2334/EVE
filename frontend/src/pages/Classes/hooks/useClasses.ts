@@ -68,14 +68,21 @@ const useClasses = () => {
 
         return mockClasses.filter((item) => {
 
-            const normalizedSearch =
-                search.trim().toLowerCase();
+            const normalizedSearch = search.trim().toLocaleLowerCase("pt-BR");
+            const searchableValues = [
+                item.name,
+                item.course,
+                item.teacher,
+                item.period,
+                item.status,
+                `${item.students}/${item.vacancies}`,
+            ];
 
             const matchesSearch =
                 normalizedSearch === "" ||
-                item.name
-                    .toLowerCase()
-                    .includes(normalizedSearch);
+                searchableValues.some((value) =>
+                    value.toLocaleLowerCase("pt-BR").includes(normalizedSearch),
+                );
 
             const matchesCourse =
                 !course ||

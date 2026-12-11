@@ -71,6 +71,12 @@ const ReportsFilters = ({
 
     onCourseChange,
 
+    onPeriodChange,
+
+    onClassroomChange,
+
+    onStatusChange,
+
     onClearFilters,
 
 }: ReportsFiltersProps) => {
@@ -110,7 +116,7 @@ const ReportsFilters = ({
 
                 <EveSelect
                     value={filters.course}
-                    placeholder="Todos"
+                    placeholder="Todos os cursos"
                     options={
                         filters.courseOptions.map(
                             course => ({
@@ -128,17 +134,17 @@ const ReportsFilters = ({
                 ================================================== */}
 
                 <EveSelect
-                    value={filters.course}
-                    placeholder="Todos"
+                    value={filters.classroom}
+                    placeholder="Todas as turmas"
                     options={
-                        filters.courseOptions.map(
-                            course => ({
-                                label: course,
-                                value: course,
+                        filters.classroomOptions.map(
+                            classroom => ({
+                                label: classroom,
+                                value: classroom,
                             }),
                         )
                     }
-                    onChange={onCourseChange}
+                    onChange={onClassroomChange}
                 />
 
 
@@ -147,17 +153,17 @@ const ReportsFilters = ({
                 ================================================== */}
 
                 <EveSelect
-                    value={filters.course}
-                    placeholder="Todos"
+                    value={filters.status}
+                    placeholder="Todos os status"
                     options={
-                        filters.courseOptions.map(
-                            course => ({
-                                label: course,
-                                value: course,
+                        filters.statusOptions.map(
+                            status => ({
+                                label: status,
+                                value: status,
                             }),
                         )
                     }
-                    onChange={onCourseChange}
+                    onChange={onStatusChange}
                 />
 
 
@@ -166,17 +172,17 @@ const ReportsFilters = ({
                 ================================================== */}
 
                 <EveSelect
-                    value={filters.course}
-                    placeholder="Todos"
+                    value={filters.period}
+                    placeholder="Todos os períodos"
                     options={
-                        filters.courseOptions.map(
-                            course => ({
-                                label: course,
-                                value: course,
+                        filters.periodOptions.map(
+                            period => ({
+                                label: period,
+                                value: period,
                             }),
                         )
                     }
-                    onChange={onCourseChange}
+                    onChange={onPeriodChange}
                 />
 
 

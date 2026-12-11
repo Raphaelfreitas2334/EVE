@@ -11,7 +11,15 @@
 
   width: var(--sidebar-width);
 
-  background: var(--sidebar);
+  isolation: isolate;
+
+  background:
+    linear-gradient(
+      180deg,
+      #11101e 0%,
+      #151126 57%,
+      #1c1038 100%
+    );
 
   border-right: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -27,14 +35,23 @@
   z-index: 1000;
 }
 
+.sidebar-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
 /* ==========================================================
    LOGO
 ========================================================== */
 
 .sidebar-logo {
-  height: 92px;
+  height: 76px;
 
-  padding: 22px 24px;
+  padding: 12px 14px;
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -48,7 +65,9 @@
 
   color: var(--primary);
 
-  font-size: 2rem;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
 
   white-space: nowrap;
 }
@@ -56,11 +75,11 @@
 .sidebar-logo span {
   display: block;
 
-  margin-top: 6px;
+  margin-top: 3px;
 
   color: #9ca3af;
 
-  font-size: 0.75rem;
+  font-size: 0.58rem;
 
   white-space: nowrap;
 
@@ -78,7 +97,7 @@
 
   overflow-x: hidden;
 
-  padding: 18px 0;
+  padding: 8px 5px;
 
   scrollbar-width: none;
 }
@@ -102,18 +121,22 @@
 }
 
 .menu-link {
-  height: 48px;
+  height: 38px;
 
   display: flex;
 
   align-items: center;
 
-  gap: 14px;
+  gap: 10px;
 
-  padding: 0 24px;
+  margin: 2px 0;
+  padding: 0 9px;
 
-  color: #d1d5db;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #d7d3e4;
 
+  font-size: 0.78rem;
   text-decoration: none;
 
   transition: 0.2s;
@@ -122,19 +145,31 @@
 }
 
 .menu-link:hover {
-  background: rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
 
   color: white;
 }
 
 .menu-link.active {
-  background: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 74%, white 8%);
+  background:
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--primary) 90%, #341273),
+      color-mix(in srgb, var(--primary) 70%, #1b1034)
+    );
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--primary) 34%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 
   color: white;
 }
 
 .menu-link svg {
   flex-shrink: 0;
+  width: 15px;
+  height: 15px;
 }
 
 /* ==========================================================
@@ -146,9 +181,9 @@
 
   align-items: center;
 
-  gap: 14px;
+  gap: 9px;
 
-  padding: 18px 24px;
+  padding: 10px 11px;
 
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -167,6 +202,9 @@
 
 .user-avatar svg {
   color: var(--primary);
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 45%, transparent));
 }
 
 .user-info {
@@ -180,13 +218,13 @@
 .user-info strong {
   color: white;
 
-  font-size: 0.9rem;
+  font-size: 0.74rem;
 }
 
 .user-info span {
   color: #9ca3af;
 
-  font-size: 0.75rem;
+  font-size: 0.62rem;
 }
 
 /* ==========================================================
@@ -198,7 +236,7 @@
 }
 
 .sidebar.notebook.collapsed .sidebar-logo {
-  padding: 22px 0;
+  padding: 12px 0;
 
   text-align: center;
 }

@@ -33,12 +33,13 @@ const SubjectsFilters = ({
     onStatusChange,
 }: SubjectsFiltersProps) => {
     return (
-        <section className="subjects-filters">
+        <section className="subjects-filters" aria-label="Filtros das disciplinas">
             <div className="subjects-filters-search">
                 <EveSearch
                     value={search}
                     placeholder="Pesquisar disciplina..."
                     onChange={onSearchChange}
+                    aria-label="Pesquisar disciplina"
                 />
             </div>
 

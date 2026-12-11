@@ -171,7 +171,7 @@
 
     box-sizing: border-box;
 
-    color: #0F172A;
+    color: var(--text-primary);
 
     transition:
         background 0.15s ease,

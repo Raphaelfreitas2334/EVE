@@ -11,6 +11,7 @@ import type { ClassModel } from "../../data/mockClasses";
 
 interface ClassesTableProps {
     classes: ClassModel[];
+    allClasses: ClassModel[];
     table: {
         rows: ClassModel[];
         currentPage: number;
@@ -28,6 +29,7 @@ interface ClassesTableProps {
 
 const ClassesTable = ({
     classes,
+    allClasses,
     table,
 }: ClassesTableProps) => {
 
@@ -92,6 +94,7 @@ const ClassesTable = ({
             <EveDataTable<ClassModel>
                 columns={columns}
                 rows={classes}
+                allRows={allClasses}
                 table={table}
                 rowKey="id"
                 hoverRows={true}

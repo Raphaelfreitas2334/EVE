@@ -24,7 +24,7 @@ const PulseCard = ({
 
     return(
 
-        <EveCard>
+        <EveCard className="dashboard-pulse-card">
 
             <div className="pulse-card-header">
 
@@ -52,11 +52,11 @@ const PulseCard = ({
 
             </div>
 
-            <button className="pulse-button">
+            <span className="pulse-button">
 
                 {action}
 
-            </button>
+            </span>
 
         </EveCard>
 

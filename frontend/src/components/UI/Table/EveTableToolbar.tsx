@@ -444,6 +444,10 @@ const EveTableToolbar = <
                                                 action.label
                                             }
 
+                                            aria-pressed={
+                                                action.active
+                                            }
+
                                             title={
                                                 action.label
                                             }

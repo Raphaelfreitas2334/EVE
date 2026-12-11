@@ -6,6 +6,8 @@ export interface EveHorizontalBarChartProps {
 
     colors?: string[];
 
+    gridColor?: string;
+
     unit?: string;
 
     height?: number;

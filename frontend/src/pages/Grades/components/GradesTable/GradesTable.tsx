@@ -17,6 +17,8 @@ interface GradesTableProps {
 
     rows: GradesModel[];
 
+    allRows: GradesModel[];
+
     table: {
         rows: GradesModel[];
 
@@ -49,6 +51,7 @@ interface GradesTableProps {
 
 const GradesTable = ({
     rows,
+    allRows,
     table,
 }: GradesTableProps) => {
 
@@ -59,7 +62,7 @@ const GradesTable = ({
 
             title: "Aluno",
 
-            width: "260px",
+            width: "205px",
 
             render: (row) => (
 
@@ -87,7 +90,7 @@ const GradesTable = ({
 
             title: "Curso",
 
-            width: "240px",
+            width: "205px",
         },
 
         {
@@ -95,7 +98,7 @@ const GradesTable = ({
 
             title: "Turma",
 
-            width: "100px",
+            width: "90px",
         },
 
         {
@@ -103,7 +106,7 @@ const GradesTable = ({
 
             title: "1º Bim.",
 
-            width: "100px",
+            width: "82px",
 
             align: "center",
 
@@ -117,7 +120,7 @@ const GradesTable = ({
 
             title: "2º Bim.",
 
-            width: "100px",
+            width: "82px",
 
             align: "center",
 
@@ -131,7 +134,7 @@ const GradesTable = ({
 
             title: "3º Bim.",
 
-            width: "100px",
+            width: "82px",
 
             align: "center",
 
@@ -145,7 +148,7 @@ const GradesTable = ({
 
             title: "4º Bim.",
 
-            width: "100px",
+            width: "82px",
 
             align: "center",
 
@@ -159,7 +162,7 @@ const GradesTable = ({
 
             title: "Média",
 
-            width: "100px",
+            width: "85px",
 
             align: "center",
 
@@ -177,7 +180,7 @@ const GradesTable = ({
 
             title: "Status",
 
-            width: "140px",
+            width: "110px",
 
             align: "center",
 
@@ -214,6 +217,8 @@ const GradesTable = ({
 
             rows={rows}
 
+            allRows={allRows}
+
             table={table}
 
             actions={(row) => (
@@ -232,6 +237,8 @@ const GradesTable = ({
                 />
 
             )}
+
+            actionsWidth="58px"
 
         />
 

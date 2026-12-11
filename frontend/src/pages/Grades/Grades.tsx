@@ -1,8 +1,15 @@
 import "./Grades.css";
 
-import EvePageHeader from "../../components/UI/PageHeader";
+import {
+    BarChart3,
+    List,
+    PieChart,
+    TrendingUp,
+} from "lucide-react";
+import type { ReactNode } from "react";
 import Panel from "../../components/UI/Panel/Panel";
 
+import GradesHeader from "./components/GradesHeader";
 import GradesFilters from "./components/GradesFilters";
 import GradesStats from "./components/GradesStats";
 import GradesDistribution from "./components/GradesDistribution";
@@ -12,7 +19,23 @@ import GradesTable from "./components/GradesTable";
 import EveLineChart from "../../components/UI/Chart/LineChart";
 import useGrades from "./hooks/useGrades";
 
+interface GradesPanelTitleProps {
+    icon: ReactNode;
+    children: string;
+}
+
+const GradesPanelTitle = ({ icon, children }: GradesPanelTitleProps) => (
+    <span className="grades-panel-title">
+        <span className="grades-panel-title-icon" aria-hidden="true">
+            {icon}
+        </span>
+        <span>{children}</span>
+    </span>
+);
+
 const Grades = () => {
+    const primaryColor =
+        getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#8B2CF5";
 
     const {
         filters,
@@ -20,6 +43,7 @@ const Grades = () => {
         trend,
         gradeEvolution,
         distribution,
+        filteredGrades,
         table,
         setPeriod,
         setSearch,
@@ -31,11 +55,7 @@ const Grades = () => {
 
     return (
         <main className="grades">
-
-            <EvePageHeader
-                title="Notas"
-                subtitle="Acompanhe o desempenho dos alunos, analise médias e identifique oportunidades de melhoria."
-            />
+            <GradesHeader />
 
             <GradesFilters
                 filters={filters}
@@ -52,8 +72,7 @@ const Grades = () => {
             />
 
             <section className="grades-grid">
-
-                <Panel title="Frequência por Turma">
+                <Panel title={<GradesPanelTitle icon={<BarChart3 size={16} />}>Frequência por Turma</GradesPanelTitle>}>
 
                     <GradesTrendChart
                         data={trend}
@@ -61,7 +80,7 @@ const Grades = () => {
 
                 </Panel>
 
-                <Panel title="Distribuição da Frequência">
+                <Panel title={<GradesPanelTitle icon={<PieChart size={16} />}>Distribuição das Notas</GradesPanelTitle>}>
 
                     <GradesDistribution
                         labels={distribution.labels}
@@ -70,12 +89,13 @@ const Grades = () => {
 
                 </Panel>
 
-                <Panel title="Evolução da Média Geral">
+                <Panel title={<GradesPanelTitle icon={<TrendingUp size={16} />}>Evolução da Média Geral</GradesPanelTitle>}>
 
                     <EveLineChart
                         title="Evolução da Média Geral"
                         labels={gradeEvolution.labels}
                         data={gradeEvolution.data}
+                        color={primaryColor}
                     />
 
                 </Panel>
@@ -84,13 +104,14 @@ const Grades = () => {
             
 
             <section className="grades-grid-2">
-
-                <Panel title="Lista de Notas">
-
-                    <GradesTable
-                        rows={table.rows}
-                        table={table}
-                    />
+                <Panel title={<GradesPanelTitle icon={<List size={16} />}>Lista de Notas</GradesPanelTitle>}>
+                    <div className="grades-table">
+                        <GradesTable
+                            rows={table.rows}
+                            allRows={filteredGrades}
+                            table={table}
+                        />
+                    </div>
 
                 </Panel>
 

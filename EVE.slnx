@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="EVE.API/EVE.API.csproj" />
+  <Project Path="EVE.Application/EVE.Application.csproj" />
+  <Project Path="EVE.Domain/EVE.Domain.csproj" />
+  <Project Path="EVE.Infrastructure/EVE.Infrastructure.csproj" />
+</Solution>

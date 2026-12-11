@@ -1,0 +1,135 @@
+.grades-header {
+  position: relative;
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  margin: 0 0 1px;
+}
+
+.grades-header-wave {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: -19px;
+  left: 0;
+  width: 100%;
+  height: 84px;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 76%, #E3B5FF);
+  stroke-width: 1;
+  opacity: .62;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 75%, transparent));
+  pointer-events: none;
+}
+
+.grades-header-wave path:not(.grades-header-wave-highlight) {
+  stroke-width: .7;
+  opacity: .42;
+}
+
+.grades-header-wave-highlight {
+  stroke: color-mix(in srgb, var(--primary) 46%, #FFFFFF);
+  stroke-width: 1.7;
+  opacity: .94;
+}
+
+.grades-header-content,
+.grades-header-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.grades-header-content {
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+}
+
+.grades-header-title {
+  gap: 15px;
+}
+
+.grades-header-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  color: #F6E9FF;
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--primary) 82%, #F0B8FF), transparent 58%),
+    linear-gradient(145deg, color-mix(in srgb, var(--primary) 94%, #A62EFF), #350B6D);
+  border: 1px solid color-mix(in srgb, var(--primary) 70%, #E8C4FF);
+  border-radius: 16px;
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--primary) 34%, transparent);
+}
+
+.grades-header-title h1 {
+  margin: 0 0 2px;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.grades-header-title p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.grades-header .grades-launch-button {
+  min-width: 150px;
+  min-height: 40px;
+  padding: 0 17px;
+  color: #FFFFFF;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--primary) 96%, #B52FFF), color-mix(in srgb, var(--primary) 82%, #5508AB));
+  border: 1px solid color-mix(in srgb, var(--primary) 70%, #D7A6FF);
+  border-radius: 11px;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grades-header .grades-launch-button:hover {
+  filter: brightness(1.12);
+}
+
+.grades-header .grades-launch-button:disabled {
+  opacity: 1;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent) !important;
+}
+
+@media (max-width: 680px) {
+  .grades-header-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .grades-header-title {
+    align-items: flex-start;
+  }
+
+  .grades-header-icon {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    border-radius: 13px;
+  }
+
+  .grades-header-title h1 {
+    font-size: 24px;
+  }
+
+  .grades-header-title p {
+    font-size: 11px;
+  }
+}

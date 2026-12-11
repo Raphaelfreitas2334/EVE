@@ -1,19 +1,129 @@
 .attendance-stats {
-
-    display: grid;
-
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-
-    gap: 20px;
-
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  min-width: 0;
 }
 
-@media (max-width: 768px) {
+.attendance-stat-card {
+  --attendance-stat-accent: var(--primary);
+  --attendance-stat-glow: color-mix(in srgb, var(--attendance-stat-accent) 25%, transparent);
 
-    .attendance-stats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 134px;
+  padding: 8px 10px 9px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--attendance-stat-glow), transparent 58%),
+    linear-gradient(145deg, #211831, #151321 76%);
+  border: 1px solid color-mix(in srgb, var(--attendance-stat-accent) 58%, rgba(255, 255, 255, .12));
+  border-radius: 11px;
+  box-shadow: 0 7px 18px rgba(8, 3, 22, .18);
+}
 
-        grid-template-columns: 1fr;
+.attendance-stat-card.success {
+  --attendance-stat-accent: #19D99A;
+  --attendance-stat-glow: rgba(25, 217, 154, .22);
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--attendance-stat-glow), transparent 58%),
+    linear-gradient(145deg, #142A2A, #151321 76%);
+}
 
-    }
+.attendance-stat-card.warning {
+  --attendance-stat-accent: #FFC447;
+  --attendance-stat-glow: rgba(255, 196, 71, .22);
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--attendance-stat-glow), transparent 58%),
+    linear-gradient(145deg, #30251E, #151321 76%);
+}
 
+.attendance-stat-card.info {
+  --attendance-stat-accent: #258BFF;
+  --attendance-stat-glow: rgba(37, 139, 255, .22);
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--attendance-stat-glow), transparent 58%),
+    linear-gradient(145deg, #142238, #151321 76%);
+}
+
+.attendance-stat-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.attendance-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  color: color-mix(in srgb, var(--attendance-stat-accent) 72%, #FFFFFF);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--attendance-stat-accent) 66%, #5C19B8), #27103F);
+  border: 1px solid color-mix(in srgb, var(--attendance-stat-accent) 46%, transparent);
+  border-radius: 9px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--attendance-stat-accent) 22%, transparent);
+}
+
+.attendance-stat-heading h2 {
+  overflow: hidden;
+  margin: 0;
+  color: #F8F5FC;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+}
+
+.attendance-stat-value {
+  margin-top: 3px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.attendance-stat-card p {
+  position: relative;
+  z-index: 1;
+  margin: 4px 0 0;
+  padding-right: 44px;
+  color: #D0C9DC;
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+.attendance-stat-sparkline {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  width: 38%;
+  max-width: 58px;
+  height: 21px;
+  overflow: visible;
+}
+
+.attendance-stat-sparkline polyline {
+  fill: none;
+  stroke: var(--attendance-stat-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--attendance-stat-accent) 80%, transparent));
+}
+
+@media (max-width: 620px) {
+  .attendance-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .attendance-stats {
+    grid-template-columns: 1fr;
+  }
 }

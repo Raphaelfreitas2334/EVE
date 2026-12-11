@@ -1,65 +1,151 @@
 .attendance-filters {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 20px;
-
-    flex-wrap: wrap;
-
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px 10px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 48%),
+    linear-gradient(125deg, #201632, #171322 78%);
+  border: 1px solid color-mix(in srgb, var(--primary) 80%, #30213F);
+  border-radius: 11px;
+  box-shadow: 0 8px 23px rgba(8, 3, 22, .2);
 }
 
-.attendance-filters-left {
-
-    flex: 1;
-
-    min-width: 260px;
-
+.attendance-filters-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
 }
 
-.attendance-filters-right {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    flex-wrap: wrap;
-
+.attendance-filters-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  color: #F1D7FF;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 90%, #A62EFF), #341060);
+  border: 1px solid color-mix(in srgb, var(--primary) 68%, #E8C4FF);
+  border-radius: 8px;
 }
 
-.attendance-filters-right>* {
-
-    flex-shrink: 0;
-
+.attendance-filters-heading h2 {
+  margin: 0;
+  color: #F8F5FC;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
 }
 
-@media (max-width: 992px) {
+.attendance-filters-heading p {
+  margin: 2px 0 0;
+  color: #D1C9DD;
+  font-size: 10px;
+  line-height: 1.25;
+}
 
-    .attendance-filters {
+.attendance-filters-fields {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.35fr) repeat(4, minmax(90px, 1fr));
+  align-items: center;
+  gap: 9px;
+}
 
-        flex-direction: column;
+.attendance-filter-search,
+.attendance-filter-select {
+  width: 100%;
+  min-width: 0;
+}
 
-        align-items: stretch;
+.attendance-filters .eve-search {
+  height: 31px;
+  padding: 0 9px;
+  background: rgba(24, 18, 38, .96);
+  border-color: rgba(180, 154, 220, .32);
+  border-radius: 7px;
+}
 
-    }
+.attendance-filters .eve-search input {
+  color: #F8F5FC;
+  font-size: 10px;
+}
 
-    .attendance-filters-left {
+.attendance-filters .eve-search input::placeholder {
+  color: #AAA2BC;
+  opacity: 1;
+}
 
-        width: 100%;
+.attendance-filters .eve-search .search-icon {
+  width: 14px;
+  height: 14px;
+  color: #B9ADCE;
+}
 
-    }
+.attendance-filters .eve-select-wrapper select {
+  height: 31px;
+  padding: 0 25px 0 9px;
+  color: #F8F5FC;
+  background: rgba(24, 18, 38, .96);
+  border-color: rgba(180, 154, 220, .32);
+  border-radius: 7px;
+  font-size: 9px;
+}
 
-    .attendance-filters-right {
+.attendance-filters .eve-select-wrapper select:hover {
+  background: #211934;
+  border-color: color-mix(in srgb, var(--primary) 72%, #FFFFFF);
+}
 
-        width: 100%;
+.attendance-filters .eve-select-wrapper select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
 
-        justify-content: flex-start;
+.attendance-filters .eve-select-wrapper select option {
+  color: #F8F5FC;
+  background: #1B1628;
+}
 
-    }
+.attendance-filters .eve-select-icon {
+  right: 7px;
+  width: 13px;
+  height: 13px;
+  color: color-mix(in srgb, var(--primary) 78%, #E5B5FF);
+}
 
+.attendance-filters .attendance-clear-filters {
+  width: auto;
+  min-width: 122px;
+  height: 30px;
+  margin-top: 8px;
+  padding: 0 11px;
+  color: var(--primary);
+  background: #F8F5FF;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, #FFFFFF);
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.attendance-filters .attendance-clear-filters:hover {
+  background: #FFFFFF;
+}
+
+@media (max-width: 780px) {
+  .attendance-filters-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .attendance-filter-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .attendance-filters-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-filter-search {
+    grid-column: auto;
+  }
 }

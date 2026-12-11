@@ -13,6 +13,9 @@ const ClassesStudentsChart = ({
     classes,
 }: ClassesStudentsChartProps) => {
 
+    const primaryColor =
+        getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#6D28D9";
+
     return (
 
         <Panel title="Alunos por Turma">
@@ -20,8 +23,8 @@ const ClassesStudentsChart = ({
             <EveBarChart
                 labels={classes.map((item) => item.name)}
                 data={classes.map((item) => item.students)}
-                color="#6D28D9"
-                height={180}
+                color={primaryColor}
+                height={130}
             />
 
         </Panel>

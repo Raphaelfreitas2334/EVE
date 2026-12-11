@@ -3,7 +3,7 @@ import "./TeachersContext.css";
 import EveSelect from "../../../../components/UI/Select";
 import EveButton from "../../../../components/UI/Button";
 
-import { RotateCcw } from "lucide-react";
+import { ListFilter, RotateCcw } from "lucide-react";
 
 interface TeachersContextProps {
     discipline: string;
@@ -35,11 +35,13 @@ const TeachersContext = ({
     return (
         <section className="teachers-context">
             <div className="teachers-context-header">
-                <h3>Filtros</h3>
-
-                <p>
-                    Utilize os filtros abaixo para localizar professores rapidamente.
-                </p>
+                <div className="teachers-context-icon" aria-hidden="true">
+                    <ListFilter size={17} />
+                </div>
+                <div>
+                    <h3>Filtros</h3>
+                    <p>Utilize os filtros abaixo para localizar professores rapidamente.</p>
+                </div>
             </div>
 
             <div className="teachers-context-filters">
@@ -87,6 +89,8 @@ const TeachersContext = ({
 
                 <EveButton
                     variant="outline"
+                    size="sm"
+                    className="teachers-clear-button"
                     onClick={onClearFilters}
                 >
                     <RotateCcw size={18} />

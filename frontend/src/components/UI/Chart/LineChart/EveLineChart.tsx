@@ -11,6 +11,7 @@ import {
 } from "chart.js";
 
 import { Line } from "react-chartjs-2";
+import { getChartTextColors } from "../../../../config/chart";
 
 ChartJS.register(
     CategoryScale,
@@ -37,6 +38,10 @@ interface EveLineChartProps {
 
     stepSize?: number;
 
+    valueLabel?: string;
+
+    decimalPlaces?: number;
+
 }
 
 const EveLineChart = ({
@@ -55,7 +60,13 @@ const EveLineChart = ({
 
     stepSize = 2,
 
+    valueLabel = "Média",
+
+    decimalPlaces = 2,
+
 }: EveLineChartProps) => {
+
+    const textColors = getChartTextColors();
 
     return (
 
@@ -124,7 +135,7 @@ const EveLineChart = ({
                                         const value =
                                             context.parsed.y;
 
-                                        return ` Média: ${Number(value).toFixed(2)}`;
+                                        return ` ${valueLabel}: ${Number(value).toFixed(decimalPlaces)}`;
 
                                     },
 
@@ -137,6 +148,11 @@ const EveLineChart = ({
                         scales: {
 
                             x: {
+
+                                ticks: {
+                                    color: textColors.secondary,
+                                    font: { size: 7 },
+                                },
 
                                 grid: {
                                     display: false,
@@ -157,7 +173,13 @@ const EveLineChart = ({
                                 ticks: {
 
                                     stepSize,
+                                    color: textColors.secondary,
+                                    font: { size: 7 },
 
+                                },
+
+                                grid: {
+                                    color: "rgba(148, 163, 184, 0.13)",
                                 },
 
                                 border: {

@@ -58,8 +58,8 @@
 
 .eve-badge.gray{
 
-    background:#F3F4F6;
+    background:var(--surface-hover);
 
-    color:#374151;
+    color: var(--text-secondary);
 
 }

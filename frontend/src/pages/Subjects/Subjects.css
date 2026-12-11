@@ -1,96 +1,254 @@
 .subjects-page {
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 24px;
-
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
 }
 
 .subjects-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2.45fr) minmax(280px, .96fr);
+  align-items: start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
 
-    display: grid;
-
-    grid-template-columns: minmax(0, 1fr) 340px;
-
-    gap: 24px;
-
-    align-items: start;
-
+.subjects-main,
+.subjects-sidebar {
+  min-width: 0;
 }
 
 .subjects-main {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 24px;
-
-    min-width: 0;
-
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
 }
 
 .subjects-sidebar {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 24px;
-
-    width: 340px;
-
-    position: sticky;
-
-    top: 24px;
-
-    align-self: start;
-
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-@media (max-width: 1200px) {
-
-    .subjects-content {
-
-        grid-template-columns: 1fr;
-
-    }
-
-    .subjects-sidebar {
-
-        width: 100%;
-
-        position: static;
-
-    }
-
+.subjects-page .panel {
+  overflow: hidden;
+  color: #F8F5FC;
+  background:
+    radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 46%),
+    linear-gradient(145deg, #1C192A, #14121F 76%);
+  border: 1px solid color-mix(in srgb, var(--primary) 54%, rgba(255, 255, 255, .12));
+  border-radius: 13px;
+  box-shadow: 0 9px 25px rgba(7, 3, 20, .21);
 }
 
-@media (max-width: 768px) {
+.subjects-page .panel-header {
+  padding: 9px 13px;
+  background: transparent;
+  border-bottom: 1px solid rgba(216, 197, 255, .13);
+}
 
-    .subjects-page {
+.subjects-page .panel-header h3 {
+  color: #F8F5FC;
+  font-size: 15px;
+  font-weight: 750;
+}
 
-        gap: 20px;
+.subjects-page .panel-body {
+  min-height: 0;
+  padding: 10px;
+  color: #F8F5FC;
+  background: transparent;
+}
 
-    }
+.subjects-sidebar .panel-header {
+  padding: 8px 12px;
+}
 
-    .subjects-content {
+.subjects-sidebar .panel-header h3 {
+  font-size: 14px;
+}
 
-        gap: 20px;
+.subjects-sidebar .panel-body {
+  padding: 9px 10px;
+}
 
-    }
+.subjects-sidebar .subjects-summary {
+  gap: 10px;
+}
 
-    .subjects-main {
+.subjects-workload-chart .eve-horizontal-bar-chart {
+  min-height: 205px;
+}
 
-        gap: 20px;
+.subjects-main .eve-table {
+  --eve-table-bg: #151321;
+  --eve-table-surface: #1C192A;
+  --eve-table-border: rgba(226, 211, 255, .1);
+  --eve-table-text: #F5F2F8;
+  --eve-table-chrome-text: #F8F5FC;
+  --eve-table-muted: #B0A8BD;
+  --eve-table-primary: var(--primary);
+  --eve-table-primary-soft: color-mix(in srgb, var(--primary) 14%, transparent);
 
-    }
+  overflow: hidden;
+  background: var(--eve-table-bg);
+  border: 1px solid rgba(226, 211, 255, .11);
+  border-radius: 10px;
+  box-shadow: none;
+}
 
-    .subjects-sidebar {
+.subjects-main .eve-table-toolbar {
+  min-height: 39px;
+  padding: 0 12px;
+  background: #1C192A;
+}
 
-        gap: 20px;
+.subjects-main .eve-table-toolbar-title {
+  font-size: 13px;
+  font-weight: 700;
+}
 
-    }
+.subjects-main .eve-table-toolbar-action {
+  width: 31px;
+  height: 31px;
+}
 
+.subjects-main .eve-table-toolbar-divider {
+  height: 20px;
+  margin: 0 4px;
+}
+
+.subjects-main .eve-table-head {
+  min-height: 36px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.subjects-main .eve-table-head-label {
+  font-size: 11px;
+}
+
+.subjects-main .eve-table-row {
+  gap: 9px;
+  padding: 0 10px;
+}
+
+.subjects-main .eve-table-cell {
+  min-height: 42px;
+  padding: 0 3px;
+  font-size: 11px;
+}
+
+.subjects-data-table .subjects-info {
+  gap: 2px;
+}
+
+.subjects-data-table .subjects-info strong {
+  color: #F8F5FC;
+  font-size: 11px;
+}
+
+.subjects-data-table .subjects-info small {
+  color: #B9B1C8;
+  font-size: 9px;
+}
+
+.subjects-data-table .subjects-students strong {
+  color: #F8F5FC;
+  font-size: 11px;
+}
+
+.subjects-data-table .subjects-students small {
+  color: #B9B1C8;
+  font-size: 9px;
+}
+
+.subjects-main .eve-table-pagination {
+  min-height: 43px;
+  padding: 6px 11px;
+  background: #1C192A;
+}
+
+.subjects-main .eve-table-pagination-info {
+  font-size: 10px;
+}
+
+.subjects-main .eve-table-pagination-pages button {
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.subjects-main .eve-table-pagination-size {
+  width: 135px;
+}
+
+.subjects-main .eve-table-pagination-size .eve-select-wrapper select {
+  height: 31px;
+  padding-left: 9px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.subjects-page .summary-item {
+  border-color: color-mix(in srgb, var(--primary) 34%, rgba(255, 255, 255, .1));
+}
+
+.subjects-page .summary-item svg {
+  color: color-mix(in srgb, var(--primary) 78%, #E7B5FF);
+}
+
+.subjects-page .subjects-sidebar .summary-item {
+  min-height: 60px;
+  padding: 10px 11px;
+  background: rgba(24, 20, 38, .75);
+  border-radius: 9px;
+}
+
+.subjects-page .subjects-sidebar .summary-item strong {
+  color: #FFFFFF;
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+.subjects-page .subjects-sidebar .summary-item span {
+  color: #D0C9DC;
+  font-size: 10px;
+}
+
+@media (max-width: 1080px) {
+  .subjects-content {
+    grid-template-columns: minmax(0, 1.9fr) minmax(250px, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .subjects-content {
+    grid-template-columns: 1fr;
+  }
+
+  .subjects-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subjects-sidebar .panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .subjects-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .subjects-sidebar .panel:last-child {
+    grid-column: auto;
+  }
+
+  .subjects-page .panel-body {
+    padding: 8px;
+  }
 }

@@ -17,6 +17,8 @@ const GradesTrendChart = ({
     data,
 
 }: GradesTrendChartProps) => {
+    const primaryColor =
+        getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#8B2CF5";
 
     return (
 
@@ -26,13 +28,11 @@ const GradesTrendChart = ({
 
             data={data.map(item => item.value)}
 
-            colors={[
+            colors={[primaryColor]}
 
-                "#6D28D9",
+            gridColor="rgba(216, 197, 255, .14)"
 
-            ]}
-
-            height={320}
+            height={220}
 
             unit="%"
 

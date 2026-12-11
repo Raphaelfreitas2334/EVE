@@ -81,7 +81,10 @@ const MainLayout = () => {
       <div className="layout-main">
         <Navbar
           showMenuButton={screenMode !== "desktop"}
+          menuExpanded={screenMode === "mobile" ? mobileMenuOpen : sidebarExpanded}
+          mobileOpen={screenMode === "mobile" && mobileMenuOpen}
           onMenuClick={toggleSidebar}
+          onNavigate={closeMobileSidebar}
         />
 
         <main className="layout-content">

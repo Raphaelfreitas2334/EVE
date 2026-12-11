@@ -15,6 +15,7 @@ import {
 
 import ChartDataLabels from "chartjs-plugin-datalabels";
 import { Chart } from "react-chartjs-2";
+import { getChartTextColors } from "../../../../config/chart";
 
 import type { GradesModel } from "../../data/mockGrades";
 
@@ -38,6 +39,7 @@ const GradesClassPerformanceChart = ({
     grades,
     limit = 5,
 }: GradesClassPerformanceChartProps) => {
+    const chartTextColors = getChartTextColors();
 
     /*
      * ==========================================================
@@ -175,7 +177,7 @@ const GradesClassPerformanceChart = ({
 
                     padding: 20,
 
-                    color: "#374151",
+                    color: chartTextColors.primary,
 
                     font: {
                         size: 13,
@@ -220,7 +222,7 @@ const GradesClassPerformanceChart = ({
             datalabels: {
                 display: true,
 
-                color: "#374151",
+                color: chartTextColors.primary,
 
                 font: {
                     size: 12,
@@ -276,7 +278,7 @@ const GradesClassPerformanceChart = ({
                 },
 
                 ticks: {
-                    color: "#6B7280",
+                    color: chartTextColors.secondary,
 
                     stepSize: 2,
 
@@ -312,7 +314,7 @@ const GradesClassPerformanceChart = ({
                 },
 
                 ticks: {
-                    color: "#6B7280",
+                    color: chartTextColors.secondary,
 
                     font: {
                         size: 12,
@@ -332,7 +334,7 @@ const GradesClassPerformanceChart = ({
                 },
 
                 ticks: {
-                    color: "#374151",
+                    color: chartTextColors.primary,
 
                     font: {
                         size: 13,

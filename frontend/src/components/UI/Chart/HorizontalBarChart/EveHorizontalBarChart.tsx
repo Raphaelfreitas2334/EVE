@@ -20,6 +20,7 @@ import ChartDataLabels from "chartjs-plugin-datalabels";
 import { Bar } from "react-chartjs-2";
 
 import { useMemo } from "react";
+import { getChartTextColors } from "../../../../config/chart";
 
 import type { EveHorizontalBarChartProps } from "./types";
 
@@ -54,10 +55,12 @@ const EveHorizontalBarChart = ({
     labels,
     data,
     colors = DEFAULT_COLORS,
+    gridColor = "#E5E7EB",
     unit = "",
     height = 340,
 
 }: EveHorizontalBarChartProps) => {
+    const chartTextColors = getChartTextColors();
 
     const backgroundColors = useMemo(() => {
 
@@ -165,7 +168,7 @@ const EveHorizontalBarChart = ({
 
             datalabels: {
 
-                color: "#111827",
+                color: chartTextColors.primary,
 
                 anchor: "end",
 
@@ -223,7 +226,7 @@ const EveHorizontalBarChart = ({
 
                 grid: {
 
-                    color: "#E5E7EB",
+                    color: gridColor,
 
                     drawTicks: false,
 
@@ -231,7 +234,7 @@ const EveHorizontalBarChart = ({
 
                 ticks: {
 
-                    color: "#6B7280",
+                    color: chartTextColors.secondary,
 
                     padding: 8,
 
@@ -269,7 +272,7 @@ const EveHorizontalBarChart = ({
 
                 ticks: {
 
-                    color: "#374151",
+                    color: chartTextColors.primary,
 
                     padding: 10,
 

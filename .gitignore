@@ -1,0 +1,27 @@
+
+# Visual Studio
+.vs/
+**/.vs/
+
+# .NET
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+*.cache
+*.bak
+
+# Frontend
+**/node_modules/
+**/dist/
+**/coverage/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Sistema operacional
+Thumbs.db
+.DS_Store

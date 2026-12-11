@@ -1,16 +1,14 @@
 .eve-metric-card {
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: space-between;
 
     gap: 18px;
 
-    background: #FFFFFF;
+    background: var(--card);
+    color: var(--text-primary);
 
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--border);
 
     border-radius: 18px;
 
@@ -19,41 +17,48 @@
     transition:
         transform .25s ease,
         box-shadow .25s ease,
-        border-color .25s ease;
-
+        border-color .25s ease,
+        background-color .25s ease,
+        color .25s ease;
 }
 
+
+/* =========================================================
+   INTERAÇÃO
+========================================================= */
+
 .eve-metric-card.clickable {
-
     cursor: pointer;
-
 }
 
 .eve-metric-card.clickable:hover {
-
     transform: translateY(-3px);
 
-    border-color: #DDD6FE;
+    border-color: var(--primary);
 
     box-shadow:
         0 12px 28px rgba(109, 40, 217, .10);
-
 }
 
-.eve-metric-card-header {
 
+/* =========================================================
+   HEADER
+========================================================= */
+
+.eve-metric-card-header {
     display: flex;
 
     justify-content: space-between;
-
     align-items: flex-start;
-
 }
 
+
+/* =========================================================
+   ÍCONE
+========================================================= */
+
 .eve-metric-card-icon {
-
     width: 62px;
-
     height: 62px;
 
     border-radius: 50%;
@@ -61,7 +66,6 @@
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
     color: white;
@@ -70,18 +74,23 @@
 
     flex-shrink: 0;
 
-    background: linear-gradient(135deg,#7C3AED,#5B21B6);
+    background: linear-gradient(
+        135deg,
+        #7C3AED,
+        #5B21B6
+    );
 
     box-shadow:
-
         inset 0 1px 1px rgba(255,255,255,.20),
-
         0 12px 22px rgba(124,58,237,.25);
-
 }
 
-.eve-metric-card-content {
 
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.eve-metric-card-content {
     display: flex;
 
     flex-direction: column;
@@ -89,43 +98,49 @@
     gap: 4px;
 
     flex: 1;
-
 }
+
+
+/* =========================================================
+   TÍTULO
+========================================================= */
 
 .eve-metric-card-title {
-
     font-size: .90rem;
-
-    color: #6B7280;
-
+    color: var(--foreground);
     font-weight: 500;
-
 }
+
+
+/* =========================================================
+   VALOR
+========================================================= */
 
 .eve-metric-card-value {
-
     margin: 0;
-
     font-size: 2rem;
-
     font-weight: 700;
-
-    color: #111827;
-
+    color: var(--foreground);
     line-height: 1.1;
-
 }
+
+
+/* =========================================================
+   SUBTÍTULO
+========================================================= */
 
 .eve-metric-card-subtitle {
-
-    color: #6B7280;
+    color: var(--text-secondary);
 
     font-size: .85rem;
-
 }
 
-.eve-metric-card-trend {
 
+/* =========================================================
+   TENDÊNCIA
+========================================================= */
+
+.eve-metric-card-trend {
     display: flex;
 
     align-items: center;
@@ -137,72 +152,68 @@
     font-size: .82rem;
 
     font-weight: 600;
-
 }
 
 .eve-metric-card-trend-value {
-
     font-weight: 700;
-
 }
 
 .eve-metric-card-trend-description {
-
-    color: #6B7280;
+    color: var(--text-secondary);
 
     font-weight: 500;
-
 }
 
+
+/* =========================================================
+   CORES DA TENDÊNCIA
+========================================================= */
+
 .eve-metric-card-trend.success {
-
-    color: #16A34A;
-
+    color: var(--success);
 }
 
 .eve-metric-card-trend.danger {
-
-    color: #DC2626;
-
+    color: var(--danger);
 }
 
 .eve-metric-card-trend.warning {
-
-    color: #D97706;
-
+    color: var(--warning);
 }
 
 .eve-metric-card-trend.info {
-
-    color: #2563EB;
-
+    color: var(--primary);
 }
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
 
 .eve-metric-card-footer {
-
-    border-top: 1px solid #F3F4F6;
+    border-top: 1px solid var(--border);
 
     padding-top: 14px;
-
 }
 
+
+/* =========================================================
+   BADGE
+========================================================= */
+
 .eve-metric-card {
-
     position: relative;
-
 }
 
 .eve-metric-card-badge {
-
     position: absolute;
 
     top: 18px;
-
     right: 18px;
 
-    background: #F3F4F6;
+    background: var(--background-secondary);
 
-    color: #4B5563;
+    color: var(--text-secondary);
 
     font-size: .72rem;
 
@@ -211,21 +222,25 @@
     padding: 4px 10px;
 
     border-radius: 999px;
-
 }
+
+
+/* =========================================================
+   DESCRIÇÃO
+========================================================= */
 
 .eve-metric-card-description {
-
     margin-top: 2px;
-
-    color: #9CA3AF;
-
+    color: var(--muted-foreground);
     font-size: .82rem;
-
 }
 
-.eve-metric-card-body {
 
+/* =========================================================
+   BODY
+========================================================= */
+
+.eve-metric-card-body {
     display: flex;
 
     flex-direction: column;
@@ -233,37 +248,32 @@
     gap: 4px;
 
     flex: 1;
-
 }
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
 
 @media (max-width: 768px) {
 
     .eve-metric-card {
-
         padding: 18px;
-
     }
 
     .eve-metric-card-header {
-
         align-items: flex-start;
-
     }
 
     .eve-metric-card-icon {
-
         width: 56px;
-
         height: 56px;
 
         font-size: 24px;
-
     }
 
     .eve-metric-card-value {
-
         font-size: 1.6rem;
-
     }
 
 }

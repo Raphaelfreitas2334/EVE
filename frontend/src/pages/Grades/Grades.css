@@ -1,71 +1,232 @@
 .grades {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 24px;
-
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
 }
 
-.grades-stats {
+.grades > .panel,
+.grades-grid > .panel,
+.grades-grid-2 > .panel {
+  min-width: 0;
+  overflow: hidden;
+  color: #F8F5FC;
+  background:
+    radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 47%),
+    linear-gradient(145deg, #1C192A, #14121F 78%);
+  border: 1px solid color-mix(in srgb, var(--primary) 60%, rgba(255, 255, 255, .12));
+  border-radius: 14px;
+  box-shadow: 0 8px 23px rgba(7, 3, 20, .2);
+}
 
-    display: grid;
+.grades .panel-header {
+  padding: 8px 12px;
+  background: transparent;
+  border-bottom: 1px solid rgba(216, 197, 255, .13);
+}
 
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+.grades .panel-header h3 {
+  margin: 0;
+  color: #F8F5FC;
+  font-size: 14px;
+  font-weight: 750;
+}
 
-    gap: 20px;
+.grades .panel-body {
+  min-height: 0;
+  padding: 10px;
+  color: #F8F5FC;
+  background: transparent;
+}
 
+.grades-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.grades-panel-title-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  color: #F0D9FF;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 88%, #A62EFF), #351067);
+  border: 1px solid color-mix(in srgb, var(--primary) 70%, #E8C4FF);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 .grades-grid {
-
-    display: grid;
-
-    grid-template-columns: 1.35fr 1fr 1fr;
-
-    gap: 20px;
-
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .grades-grid-2 {
-
-    display: grid;
-
-    grid-template-columns: 1fr;
-
-    gap: 20px;
-
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
 }
 
 .grades-grid > * {
-
-    min-width: 0;
-
+  min-width: 0;
 }
 
-.grades-grid-2 > * {
-
-    min-width: 0;
-
+.grades-grid .panel-body {
+  padding: 9px 10px;
 }
 
-@media (max-width: 1200px) {
-
-    .grades-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
+.grades-grid .eve-horizontal-bar-chart {
+  min-height: 0;
 }
 
-@media (max-width: 768px) {
+.grades-grid .eve-doughnut-chart {
+  height: 220px !important;
+}
 
-    .grades-stats {
+.grades-grid .eve-line-chart {
+  min-height: 0;
+}
 
-        grid-template-columns: 1fr;
+.grades-grid .eve-line-chart h3 {
+  margin: 2px 0 8px;
+  color: #F6F0FC;
+  font-size: 11px;
+  font-weight: 700;
+}
 
-    }
+.grades-grid .eve-line-chart-wrapper {
+  height: 188px;
+}
 
+.grades > .panel .panel-body {
+  padding: 10px;
+}
+
+.grades .grades-table .eve-table {
+  --eve-table-bg: #151321;
+  --eve-table-surface: #1C192A;
+  --eve-table-border: rgba(226, 211, 255, .1);
+  --eve-table-text: #F5F2F8;
+  --eve-table-chrome-text: #F8F5FC;
+  --eve-table-muted: #B0A8BD;
+  --eve-table-primary: var(--primary);
+  --eve-table-primary-soft: color-mix(in srgb, var(--primary) 14%, transparent);
+
+  overflow: hidden;
+  background: var(--eve-table-bg);
+  border: 1px solid rgba(226, 211, 255, .11);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.grades .grades-table .eve-table-toolbar {
+  min-height: 37px;
+  padding: 0 10px;
+  background: #1C192A;
+}
+
+.grades .grades-table .eve-table-toolbar-title {
+  color: #F8F5FC;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.grades .grades-table .eve-table-toolbar-action {
+  width: 29px;
+  height: 29px;
+}
+
+.grades .grades-table .eve-table-head {
+  min-height: 34px;
+  padding: 0 9px;
+  color: #F4EEF9;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.grades .grades-table .eve-table-head-label {
+  font-size: 10px;
+}
+
+.grades .grades-table .eve-table-row {
+  gap: 8px;
+  padding: 0 9px;
+}
+
+.grades .grades-table .eve-table-cell {
+  min-height: 34px;
+  padding: 0 2px;
+  color: #F3EFF8;
+  font-size: 10px;
+}
+
+.grades .grades-table .eve-table-cell svg {
+  flex: 0 0 auto;
+  color: #F0E8F8;
+}
+
+.grades .grades-table .eve-badge {
+  min-width: 58px;
+  padding: 3px 8px;
+  font-size: 9px;
+}
+
+.grades .grades-table .eve-button {
+  width: 48px;
+  height: 23px;
+  padding: 0;
+  color: var(--primary);
+  background: #F8F5FF;
+  border: 1px solid color-mix(in srgb, var(--primary) 50%, #FFFFFF);
+  border-radius: 7px;
+}
+
+.grades .grades-table .eve-button .eve-button-icon svg {
+  width: 14px;
+  height: 14px;
+  color: var(--primary);
+}
+
+.grades .grades-table .eve-table-pagination {
+  min-height: 42px;
+  padding: 5px 10px;
+  background: #1C192A;
+}
+
+.grades .grades-table .eve-table-pagination-info {
+  color: #EAE4F1;
+  font-size: 10px;
+}
+
+.grades .grades-table .eve-table-pagination-pages button {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.grades .grades-table .eve-table-pagination-size {
+  width: 120px;
+}
+
+.grades .grades-table .eve-table-pagination-size .eve-select-wrapper select {
+  height: 29px;
+  padding-left: 8px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+@media (max-width: 780px) {
+  .grades-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

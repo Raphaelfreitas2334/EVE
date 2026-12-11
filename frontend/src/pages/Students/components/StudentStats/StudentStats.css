@@ -1,11 +1,145 @@
-.student-stats{
+.student-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
 
-    display:grid;
+.student-stat-card {
+  --student-accent: var(--primary);
 
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 190px;
+  padding: 13px 14px 11px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--student-accent) 22%, transparent), transparent 57%),
+    linear-gradient(145deg, #221638, #171426 70%);
+  border: 1px solid color-mix(in srgb, var(--student-accent) 68%, rgba(255, 255, 255, 0.12));
+  border-radius: 13px;
+  box-shadow: 0 8px 22px rgba(8, 3, 22, 0.2);
+}
 
-    gap:24px;
+.student-stat-card.green {
+  --student-accent: #15D99A;
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(21, 217, 154, 0.2), transparent 57%),
+    linear-gradient(145deg, #142A2A, #171426 70%);
+}
 
-    margin-bottom:40px;
+.student-stat-card.amber {
+  --student-accent: #F9B82E;
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(249, 184, 46, 0.18), transparent 57%),
+    linear-gradient(145deg, #30251E, #171426 70%);
+}
 
+.student-stat-card.rose {
+  --student-accent: #FF5277;
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(255, 82, 119, 0.2), transparent 57%),
+    linear-gradient(145deg, #321A2A, #171426 70%);
+}
+
+.student-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  margin-bottom: 9px;
+  color: color-mix(in srgb, var(--student-accent) 72%, #FFFFFF);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--student-accent) 82%, #7221C8), #391066);
+  border: 1px solid color-mix(in srgb, var(--student-accent) 45%, transparent);
+  border-radius: 11px;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--student-accent) 18%, transparent);
+}
+
+.student-stat-card h2 {
+  min-height: 17px;
+  margin: 0 0 3px;
+  color: #F8F5FC;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.student-stat-value {
+  color: #FFFFFF;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.student-stat-card p {
+  max-width: 145px;
+  margin: 4px 0 25px;
+  color: #D1C9DD;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.student-stat-trend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  margin-top: auto;
+}
+
+.student-stat-trend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  color: var(--student-accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.student-stat-trend > svg {
+  width: 42%;
+  height: 24px;
+  overflow: visible;
+}
+
+.student-stat-trend span svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+.student-stat-trend polyline {
+  fill: none;
+  stroke: var(--student-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--student-accent) 70%, transparent));
+}
+
+@media (max-width: 1000px) {
+  .student-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .student-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .student-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .student-stat-card {
+    min-height: 165px;
+  }
 }

@@ -10,6 +10,7 @@ import {
 } from "chart.js";
 
 import { Bar } from "react-chartjs-2";
+import { getChartTextColors } from "../../../../config/chart";
 
 ChartJS.register(
     CategoryScale,
@@ -39,6 +40,8 @@ const EveBarChart = ({
     color = "#6D28D9",
     height = 350,
 }: EveBarChartProps) => {
+
+    const textColors = getChartTextColors();
 
     return (
 
@@ -85,6 +88,25 @@ const EveBarChart = ({
 
                         },
 
+                    },
+
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: textColors.secondary,
+                                font: { size: 7 },
+                            },
+                            grid: { display: false },
+                            border: { display: false },
+                        },
+                        y: {
+                            ticks: {
+                                color: textColors.secondary,
+                                font: { size: 7 },
+                            },
+                            grid: { color: "rgba(148, 163, 184, 0.13)" },
+                            border: { display: false },
+                        },
                     },
 
                 }}

@@ -1,96 +1,58 @@
 import "./Students.css";
-
 import { useState } from "react";
-
-import EvePageHeader from "../../components/UI/PageHeader";
 import Panel from "../../components/UI/Panel/Panel";
-
+import StudentHeader from "./components/StudentHeader";
 import StudentStats from "./components/StudentStats";
 import StudentsFilters from "./components/StudentsFilters";
-
-import CreateStudentDialog from "./dialogs/CreateStudentDialog";
-
-import useStudents from "./hooks/useStudents";
 import StudentTable from "./components/StudentTable/StudentTable";
+import CreateStudentDialog from "./dialogs/CreateStudentDialog";
+import useStudents from "./hooks/useStudents";
 
 const Students = () => {
-    const [
-        isCreateStudentDialogOpen,
-        setIsCreateStudentDialogOpen,
-    ] = useState(false);
+  const [isCreateStudentDialogOpen, setIsCreateStudentDialogOpen] = useState(false);
+  const {
+    filters,
+    stats,
+    filteredStudents,
+    table,
+    setCourse,
+    setClassroom,
+    setYear,
+    setBimester,
+    setPeriod,
+    clearFilters,
+  } = useStudents();
 
-    const {
-        filters,
-        stats,
-        table,
+  return (
+    <main className="students">
+      <StudentHeader onCreate={() => setIsCreateStudentDialogOpen(true)} />
 
-        setCourse,
-        setClassroom,
-        setYear,
-        setBimester,
-        setPeriod,
+      <StudentsFilters
+        filters={filters}
+        onCourseChange={setCourse}
+        onClassroomChange={setClassroom}
+        onYearChange={setYear}
+        onBimesterChange={setBimester}
+        onPeriodChange={setPeriod}
+        onClearFilters={clearFilters}
+      />
 
-        clearFilters,
-    } = useStudents();
+      <StudentStats stats={stats} />
 
-    return (
-        <main className="students">
-            {/* ==================================================
-                CABEÇALHO
-            ================================================== */}
+      <section className="students-content">
+        <div className="students-main">
+          <Panel title="Lista de Alunos">
+            <StudentTable students={table.rows} allStudents={filteredStudents} table={table} />
+          </Panel>
+        </div>
+      </section>
 
-            <EvePageHeader
-                title="Alunos"
-                subtitle="Gerencie os alunos da instituição e acompanhe seu desempenho acadêmico."
-            />
-
-            {/* ==================================================
-                FILTROS
-            ================================================== */}
-
-            <StudentsFilters
-                filters={filters}
-                onCourseChange={setCourse}
-                onClassroomChange={setClassroom}
-                onYearChange={setYear}
-                onBimesterChange={setBimester}
-                onPeriodChange={setPeriod}
-                onClearFilters={clearFilters}
-            />
-
-            {/* ==================================================
-                INDICADORES
-            ================================================== */}
-
-            <StudentStats stats={stats} />
-
-            {/* ==================================================
-                TABELA
-            ================================================== */}
-
-            <section className="students-content">
-                <main className="students-main">
-                    <Panel title="Lista de Alunos">
-                        <StudentTable
-                            students={table.rows}
-                            table={table}
-                        />
-                    </Panel>
-                </main>
-            </section>
-
-            {/* ==================================================
-                MODAL
-            ================================================== */}
-
-            <CreateStudentDialog
-                open={isCreateStudentDialogOpen}
-                onClose={() =>
-                    setIsCreateStudentDialogOpen(false)
-                }
-            />
-        </main>
-    );
+      <CreateStudentDialog
+        open={isCreateStudentDialogOpen}
+        onClose={() => setIsCreateStudentDialogOpen(false)}
+      />
+    </main>
+  );
 };
 
 export default Students;

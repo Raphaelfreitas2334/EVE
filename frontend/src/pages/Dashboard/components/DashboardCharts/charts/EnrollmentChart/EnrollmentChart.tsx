@@ -6,6 +6,16 @@ const EnrollmentChart = () => {
 
         <EveLineChart
 
+            min={0}
+
+            max={180}
+
+            stepSize={45}
+
+            valueLabel="Matrículas"
+
+            decimalPlaces={0}
+
             labels={[
                 "Jan",
                 "Fev",

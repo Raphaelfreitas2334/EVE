@@ -35,9 +35,11 @@ const GradesDistribution = ({
 
             cutout="72%"
 
-            height={250}
+            height={220}
 
             legendPosition="bottom"
+
+            legendFontSize={8}
 
         />
 

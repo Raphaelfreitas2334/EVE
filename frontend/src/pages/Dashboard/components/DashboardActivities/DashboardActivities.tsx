@@ -1,74 +1,73 @@
 import "./DashboardActivities.css";
-
 import {
-    ClipboardCheck,
-    UserPlus,
-    AlertTriangle,
-    BookOpen,
-    FileText,
+  BookOpen,
+  CalendarCheck,
+  FileText,
+  UserPlus,
 } from "lucide-react";
 
-import ActivityItem from "./components/ActivityItem";
+const activities = [
+  {
+    icon: <CalendarCheck size={14} />,
+    tone: "green",
+    title: "Professor Carlos registrou presença",
+    detail: "ADS-1 · há 5 min",
+    label: "Presença",
+    time: "10:24",
+  },
+  {
+    icon: <BookOpen size={14} />,
+    tone: "violet",
+    title: "Notas de Matemática publicadas",
+    detail: "2º Bimestre",
+    label: "Notas",
+    time: "09:47",
+  },
+  {
+    icon: <UserPlus size={14} />,
+    tone: "amber",
+    title: "Novo aluno matriculado",
+    detail: "Curso de Data Science",
+    label: "Matrícula",
+    time: "09:12",
+  },
+  {
+    icon: <FileText size={14} />,
+    tone: "rose",
+    title: "Professor João não lançou frequência",
+    detail: "Turma DS-2",
+    label: "Pendente",
+    time: "08:45",
+  },
+];
 
-const DashboardActivities = () => {
+const DashboardActivities = () => (
+  <section className="dashboard-activities">
+    <div className="dashboard-section-heading dashboard-activities-header">
+      <div className="dashboard-section-icon activity-heading-icon">
+        <FileText size={15} />
+      </div>
+      <div>
+        <h2>Feed institucional</h2>
+        <p>Últimas movimentações registradas no sistema.</p>
+      </div>
+      <span className="dashboard-text-action">Ver todas →</span>
+    </div>
 
-    return (
-
-        <section className="dashboard-activities">
-
-            <div className="dashboard-activities-header">
-
-                <h2>Feed Institucional</h2>
-
-                <p>
-                    Últimas movimentações registradas no sistema.
-                </p>
-
-            </div>
-
-            <div className="dashboard-activities-list">
-
-                <ActivityItem
-                    icon={<ClipboardCheck size={22}/>}
-                    color="success"
-                    title="Professor Carlos registrou presença"
-                    subtitle="ADS-1 • há 5 minutos"
-                />
-
-                <ActivityItem
-                    icon={<BookOpen size={22}/>}
-                    color="primary"
-                    title="Notas de Matemática publicadas"
-                    subtitle="2º Bimestre"
-                />
-
-                <ActivityItem
-                    icon={<UserPlus size={22}/>}
-                    color="warning"
-                    title="Novo aluno matriculado"
-                    subtitle="Curso de Data Science"
-                />
-
-                <ActivityItem
-                    icon={<AlertTriangle size={22}/>}
-                    color="danger"
-                    title="Professor João não lançou frequência"
-                    subtitle="Turma DS-2"
-                />
-
-                <ActivityItem
-                    icon={<FileText size={22}/>}
-                    color="primary"
-                    title="Relatório mensal gerado"
-                    subtitle="Hoje às 08:45"
-                />
-
-            </div>
-
-        </section>
-
-    );
-
-};
+    <div className="dashboard-activities-list">
+      {activities.map((activity) => (
+        <article className="dashboard-activity-row" key={activity.title}>
+          <div className={"dashboard-activity-icon " + activity.tone}>{activity.icon}</div>
+          <div className="dashboard-activity-copy">
+            <strong>{activity.title}</strong>
+            <span>{activity.detail}</span>
+          </div>
+          <span className={"dashboard-activity-tag " + activity.tone}>{activity.label}</span>
+          <time>{activity.time}</time>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default DashboardActivities;

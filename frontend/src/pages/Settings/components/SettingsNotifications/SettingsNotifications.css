@@ -1,0 +1,470 @@
+.settings-notifications {
+    gap: 10px;
+}
+
+.settings-notifications > form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-notifications-status {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 66px;
+    padding: 9px 15px !important;
+    border-color: rgba(34, 197, 94, 0.7) !important;
+    background: linear-gradient(110deg, rgba(22, 163, 74, 0.14), rgba(22, 163, 74, 0.035)) !important;
+}
+
+.settings-notifications-status-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid rgba(34, 197, 94, 0.48);
+    border-radius: 11px;
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ade80;
+}
+
+.settings-notifications-status-divider {
+    width: 1px;
+    height: 36px;
+    flex: 0 0 1px;
+    background: var(--border, #e2e8f0);
+}
+
+.settings-notifications-status-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.settings-notifications-status-copy h3 {
+    margin: 0;
+    color: var(--foreground, #111827);
+    font-size: 0.93rem;
+    font-weight: 700;
+}
+
+.settings-notifications-status-copy p {
+    margin: 2px 0 0;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.75rem;
+}
+
+.settings-notifications-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid rgba(34, 197, 94, 0.55);
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.14);
+    color: #22c55e;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.settings-notifications-status-badge > span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 9px rgba(34, 197, 94, 0.65);
+}
+
+.settings-notifications-status-badge.is-pending {
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+}
+
+.settings-notifications-status-badge.is-pending > span {
+    background: #f59e0b;
+    box-shadow: 0 0 9px rgba(245, 158, 11, 0.55);
+}
+
+.settings-notifications-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+}
+
+.settings-notifications-card {
+    min-width: 0;
+    padding: 12px 14px !important;
+}
+
+.settings-notifications-card-header {
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.settings-notifications-card-header .settings-card-header-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+    border-radius: 10px;
+}
+
+.settings-notifications-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-notifications-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 49px;
+    padding: 5px 2px;
+    border-top: 1px solid rgba(124, 58, 237, 0.13);
+}
+
+.settings-notifications-row-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    background: var(--primary-soft, rgba(124, 58, 237, 0.1));
+    color: var(--primary, #7c3aed);
+}
+
+.settings-notifications-row-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.settings-notifications-row-copy strong {
+    overflow: hidden;
+    color: var(--foreground, #111827);
+    font-size: 0.78rem;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.settings-notifications-row-copy small {
+    overflow: hidden;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.68rem;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+}
+
+.settings-notifications-switch {
+    position: relative;
+    width: 40px;
+    height: 23px;
+    flex: 0 0 40px;
+    margin: 0;
+    appearance: none;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 999px;
+    background: #777386;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.settings-notifications-switch::after {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    content: "";
+    transition: transform 0.18s ease;
+}
+
+.settings-notifications-switch:checked {
+    border-color: var(--primary, #7c3aed);
+    background: var(--primary, #7c3aed);
+}
+
+.settings-notifications-switch:checked::after {
+    transform: translateX(17px);
+}
+
+.settings-notifications-switch:focus-visible,
+.settings-notifications-day:focus-visible {
+    outline: 2px solid var(--primary, #7c3aed);
+    outline-offset: 3px;
+}
+
+.settings-notifications-quiet-card .settings-notifications-card-header {
+    margin-bottom: 9px !important;
+}
+
+.settings-notifications-quiet-card .settings-notifications-switch {
+    margin-left: auto;
+}
+
+.settings-notifications-quiet-controls {
+    transition: opacity 0.18s ease;
+}
+
+.settings-notifications-quiet-controls.is-disabled {
+    opacity: 0.48;
+}
+
+.settings-notifications-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.settings-notifications-time-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--foreground, #111827);
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.settings-notifications-time-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    background: rgba(15, 13, 23, 0.04);
+    color: var(--muted-foreground, #64748b);
+}
+
+.settings-notifications-time-input input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--foreground, #111827);
+    font: inherit;
+    font-size: 0.78rem;
+    color-scheme: light;
+}
+
+.settings-notifications-days-label {
+    margin: 10px 0 6px;
+    color: var(--foreground, #111827);
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.settings-notifications-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.settings-notifications-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    height: 36px;
+    padding: 0 4px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--foreground, #111827);
+    font: inherit;
+    font-size: 0.69rem;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.settings-notifications-day.is-selected {
+    border-color: var(--primary, #7c3aed);
+    background: var(--primary, #7c3aed);
+    color: #fff;
+}
+
+.settings-notifications-day:disabled {
+    cursor: not-allowed;
+}
+
+.settings-notifications-types-card {
+    padding-top: 11px !important;
+    padding-bottom: 11px !important;
+}
+
+.settings-notifications-types-card .settings-notifications-card-header {
+    margin-bottom: 6px !important;
+}
+
+.settings-notifications-types-list .settings-notifications-row {
+    min-height: 46px;
+}
+
+.settings-notifications-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 1px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(124, 58, 237, 0.18);
+}
+
+.settings-notifications-feedback {
+    min-width: 0;
+    margin: 0;
+    color: var(--muted-foreground, #64748b);
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.settings-notifications-feedback.is-error {
+    color: #ef4444;
+}
+
+.settings-notifications-actions {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.settings-notifications-actions .eve-button {
+    width: auto;
+    min-width: 170px;
+    height: 40px;
+    border-radius: 11px;
+}
+
+.settings-notifications-actions .settings-notifications-restore {
+    border: 1px solid var(--primary, #7c3aed);
+    background: transparent;
+    color: var(--foreground, #111827);
+    box-shadow: none;
+}
+
+.settings-notifications-actions .settings-notifications-restore:hover {
+    background: var(--primary-soft, rgba(124, 58, 237, 0.12));
+    color: var(--foreground, #111827);
+    transform: none;
+}
+
+.settings-notifications-actions .settings-notifications-save {
+    min-width: 194px;
+}
+
+[data-eve-theme="dark"] .settings-notifications-status-copy h3,
+[data-eve-theme="dark"] .settings-notifications-row-copy strong,
+[data-eve-theme="dark"] .settings-notifications-time-field,
+[data-eve-theme="dark"] .settings-notifications-days-label {
+    color: #f8fafc;
+}
+
+[data-eve-theme="dark"] .settings-notifications-status-copy p,
+[data-eve-theme="dark"] .settings-notifications-row-copy small,
+[data-eve-theme="dark"] .settings-notifications-feedback {
+    color: #b8c0d4;
+}
+
+[data-eve-theme="dark"] .settings-notifications-status-divider {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+[data-eve-theme="dark"] .settings-notifications-time-input,
+[data-eve-theme="dark"] .settings-notifications-day {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(12, 10, 20, 0.45);
+    color: #e2e8f0;
+}
+
+[data-eve-theme="dark"] .settings-notifications-time-input input {
+    color: #f8fafc;
+    color-scheme: dark;
+}
+
+[data-eve-theme="dark"] .settings-notifications-day.is-selected {
+    border-color: var(--primary, #7c3aed);
+    background: var(--primary, #7c3aed);
+    color: #fff;
+}
+
+[data-eve-theme="dark"] .settings-notifications-row {
+    border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-eve-theme="dark"] .settings-notifications-actions .settings-notifications-restore {
+    color: #f8fafc;
+}
+
+[data-eve-theme="dark"] .settings-notifications-actions .settings-notifications-restore:hover {
+    color: #fff;
+}
+
+@media (max-width: 1050px) {
+    .settings-notifications-top-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .settings-notifications-status {
+        flex-wrap: wrap;
+    }
+
+    .settings-notifications-status-divider {
+        display: none;
+    }
+
+    .settings-notifications-status-badge {
+        margin-left: 55px;
+    }
+
+    .settings-notifications-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .settings-notifications-actions {
+        width: 100%;
+    }
+
+    .settings-notifications-actions .eve-button {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .settings-notifications-status-badge {
+        margin-left: 0;
+    }
+
+    .settings-notifications-days {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .settings-notifications-actions {
+        flex-direction: column;
+    }
+
+    .settings-notifications-actions .eve-button {
+        width: 100%;
+    }
+}

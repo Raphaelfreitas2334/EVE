@@ -1,71 +1,102 @@
 import "./StudentStats.css";
-
 import {
-    GraduationCap,
-    CircleCheck,
-    TriangleAlert,
-    CircleAlert,
-    UserPlus,
+  ArrowRight,
+  ArrowUp,
+  CircleAlert,
+  CircleCheck,
+  GraduationCap,
+  UserPlus,
 } from "lucide-react";
 
-import EveStatCard from "../../../../components/UI/StatCard";
-
 interface StudentStatsProps {
-    stats: {
-        totalStudents: number;
-        activeStudents: number;
-        studentsInFollowUp: number;
-        studentsAtRisk: number;
-        newStudents: number;
-        currentMonth: string;
-    };
+  stats: {
+    totalStudents: number;
+    activeStudents: number;
+    studentsInFollowUp: number;
+    studentsAtRisk: number;
+    newStudents: number;
+    currentMonth: string;
+  };
 }
 
 const StudentStats = ({ stats }: StudentStatsProps) => {
-    return (
-        <section className="student-stats">
-            <EveStatCard
-                title="Alunos"
-                value={stats.totalStudents.toLocaleString("pt-BR")}
-                subtitle="Total conforme os filtros"
-                icon={<GraduationCap size={28} />}
-            />
+  const cards = [
+    {
+      title: "Alunos",
+      value: stats.totalStudents,
+      subtitle: "Total conforme os filtros",
+      trend: "+20%",
+      tone: "violet",
+      icon: <GraduationCap size={26} />,
+      points: "0,18 14,17 26,22 42,16 54,18 68,10 81,13 100,4",
+      rising: true,
+    },
+    {
+      title: "Ativos",
+      value: stats.activeStudents,
+      subtitle: stats.totalStudents > 0
+        ? Math.round((stats.activeStudents / stats.totalStudents) * 100) + "% do total filtrado"
+        : "Nenhum aluno encontrado",
+      trend: "+33%",
+      tone: "green",
+      icon: <CircleCheck size={26} />,
+      points: "0,22 13,20 27,24 41,15 55,18 69,10 84,13 100,4",
+      rising: true,
+    },
+    {
+      title: "Em acompanhamento",
+      value: stats.studentsInFollowUp,
+      subtitle: "Alunos que precisam de atenção",
+      trend: "0%",
+      tone: "amber",
+      icon: <UserPlus size={26} />,
+      points: "0,18 100,18",
+      rising: false,
+    },
+    {
+      title: "Em risco",
+      value: stats.studentsAtRisk,
+      subtitle: "Alunos classificados em risco",
+      trend: "+100%",
+      tone: "rose",
+      icon: <CircleAlert size={26} />,
+      points: "0,23 16,20 29,21 43,16 57,19 71,8 85,10 100,3",
+      rising: true,
+    },
+    {
+      title: "Novos",
+      value: stats.newStudents,
+      subtitle: "Matrículas em " + stats.currentMonth,
+      trend: "0%",
+      tone: "violet",
+      icon: <UserPlus size={26} />,
+      points: "0,18 100,18",
+      rising: false,
+    },
+  ];
 
-            <EveStatCard
-                title="Ativos"
-                value={stats.activeStudents.toLocaleString("pt-BR")}
-                subtitle={
-                    stats.totalStudents > 0
-                        ? `${Math.round(
-                              (stats.activeStudents / stats.totalStudents) * 100,
-                          )}% do total filtrado`
-                        : "Nenhum aluno encontrado"
-                }
-                icon={<CircleCheck size={28} />}
-            />
+  return (
+    <section className="student-stats">
+      {cards.map((card) => {
+        const TrendIcon = card.rising ? ArrowUp : ArrowRight;
 
-            <EveStatCard
-                title="Em acompanhamento"
-                value={stats.studentsInFollowUp.toLocaleString("pt-BR")}
-                subtitle="Alunos que precisam de atenção"
-                icon={<TriangleAlert size={28} />}
-            />
-
-            <EveStatCard
-                title="Em risco"
-                value={stats.studentsAtRisk.toLocaleString("pt-BR")}
-                subtitle="Alunos classificados em risco"
-                icon={<CircleAlert size={28} />}
-            />
-
-            <EveStatCard
-                title="Novos"
-                value={stats.newStudents.toLocaleString("pt-BR")}
-                subtitle={`Matrículas em ${stats.currentMonth}`}
-                icon={<UserPlus size={28} />}
-            />
-        </section>
-    );
+        return (
+          <article className={"student-stat-card " + card.tone} key={card.title}>
+            <div className="student-stat-icon">{card.icon}</div>
+            <h2>{card.title}</h2>
+            <strong className="student-stat-value">{card.value.toLocaleString("pt-BR")}</strong>
+            <p>{card.subtitle}</p>
+            <div className="student-stat-trend">
+              <span><TrendIcon size={14} /> {card.trend}</span>
+              <svg viewBox="0 0 100 28" aria-hidden="true">
+                <polyline points={card.points} />
+              </svg>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  );
 };
 
 export default StudentStats;

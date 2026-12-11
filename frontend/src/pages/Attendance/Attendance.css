@@ -1,55 +1,443 @@
 .attendance {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+}
 
-    display: flex;
+.attendance > .panel,
+.attendance-overview-grid > .panel,
+.attendance-insights-grid > .panel {
+  min-width: 0;
+  overflow: hidden;
+  color: #F8F5FC;
+  background:
+    radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 46%),
+    linear-gradient(145deg, #1C192A, #14121F 76%);
+  border: 1px solid color-mix(in srgb, var(--primary) 54%, rgba(255, 255, 255, .12));
+  border-radius: 12px;
+  box-shadow: 0 8px 23px rgba(7, 3, 20, .2);
+}
 
-    flex-direction: column;
+.attendance .panel-header {
+  padding: 8px 12px;
+  background: transparent;
+  border-bottom: 1px solid rgba(216, 197, 255, .13);
+}
 
-    gap: 24px;
+.attendance .panel-header h3 {
+  color: #F8F5FC;
+  font-size: 14px;
+  font-weight: 750;
+}
 
+.attendance .panel-body {
+  min-height: 0;
+  padding: 10px;
+  color: #F8F5FC;
+  background: transparent;
 }
 
 .attendance-stats {
-
-    display: grid;
-
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-
-    gap: 20px;
-
+  margin: 0;
 }
 
-.attendance-grid {
-
-    display: grid;
-
-    grid-template-columns: 1.35fr 1fr;
-
-    gap: 20px;
-
+.attendance-overview-grid,
+.attendance-insights-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr);
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
-.attendance-grid > * {
-
-    min-width: 0;
-
+.attendance-overview-grid > *,
+.attendance-insights-grid > * {
+  min-width: 0;
 }
 
-@media (max-width: 1200px) {
-
-    .attendance-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
+.attendance-overview-grid .panel-body,
+.attendance-insights-grid .panel-body {
+  padding: 9px 10px;
 }
 
-@media (max-width: 768px) {
+.attendance .eve-progress-list {
+  gap: 8px;
+}
 
-    .attendance-stats {
+.attendance .eve-progress-list-items {
+  gap: 13px;
+}
 
-        grid-template-columns: 1fr;
+.attendance .eve-progress-list-item {
+  gap: 4px;
+}
 
-    }
+.attendance .eve-progress-list-header {
+  gap: 10px;
+}
 
+.attendance .eve-progress-list-label {
+  color: #F8F5FC;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.attendance .eve-progress-list-values {
+  gap: 6px;
+}
+
+.attendance .eve-progress-list-value,
+.attendance .eve-progress-list-percent {
+  color: #F8F5FC;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.attendance .eve-progress-list-description {
+  margin-top: -2px;
+  color: #C4BBD2;
+  font-size: 9px;
+}
+
+.attendance .eve-progress-list-track {
+  height: 7px;
+  background: #3A314A;
+}
+
+.attendance-distribution {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.attendance-distribution-chart {
+  position: relative;
+  width: 146px;
+  height: 146px;
+}
+
+.attendance-distribution-chart .eve-doughnut-chart {
+  width: 100%;
+  height: 100% !important;
+}
+
+.attendance-distribution-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.attendance-distribution-center strong {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.attendance-distribution-center span {
+  color: #D0C9DC;
+  font-size: 8px;
+}
+
+.attendance-distribution-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.attendance-distribution-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: #F3EFF8;
+  font-size: 9px;
+}
+
+.attendance-distribution-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.attendance-distribution-label {
+  min-width: 0;
+}
+
+.attendance-distribution-item strong {
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.attendance-trend-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.attendance .eve-horizontal-bar-chart {
+  min-height: 0;
+}
+
+.attendance-chart-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  color: #EAE4F1;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.attendance-chart-divider::before,
+.attendance-chart-divider::after {
+  height: 1px;
+  flex: 1;
+  background: rgba(216, 197, 255, .14);
+  content: "";
+}
+
+.attendance .eve-ranking-list {
+  gap: 0;
+}
+
+.attendance .eve-ranking-list-items {
+  gap: 6px;
+}
+
+.attendance .eve-ranking-list-item {
+  padding: 6px 7px;
+  background: rgba(24, 20, 38, .78);
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, rgba(255, 255, 255, .08));
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.attendance .eve-ranking-list-item:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, rgba(255, 255, 255, .14));
+  box-shadow: 0 5px 14px rgba(7, 3, 20, .2);
+  transform: translateY(-1px);
+}
+
+.attendance .eve-ranking-list-main {
+  align-items: center;
+  gap: 8px;
+}
+
+.attendance .eve-ranking-list-avatar {
+  width: 30px;
+  height: 30px;
+  color: color-mix(in srgb, var(--primary) 75%, #F2D8FF);
+  background: color-mix(in srgb, var(--primary) 19%, #221634);
+}
+
+.attendance .eve-ranking-list-content {
+  gap: 5px;
+}
+
+.attendance .eve-ranking-list-top {
+  align-items: center;
+  gap: 6px;
+}
+
+.attendance .eve-ranking-list-name {
+  color: #F8F5FC;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.attendance .eve-ranking-list-subtitle {
+  margin-top: 2px;
+  color: #BFB6CD;
+  font-size: 8px;
+}
+
+.attendance .eve-ranking-list-value {
+  color: #FFFFFF;
+  font-size: 10px;
+}
+
+.attendance .eve-ranking-list-track {
+  height: 4px;
+  background: #342B46;
+}
+
+.attendance .eve-ranking-list-footer {
+  min-height: 14px;
+}
+
+.attendance .eve-ranking-list-badge .eve-badge {
+  min-height: 14px;
+  padding: 1px 8px;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.attendance .eve-ranking-list-action {
+  color: #D8C9EA;
+}
+
+.attendance .attendance-table .eve-table {
+  --eve-table-bg: #151321;
+  --eve-table-surface: #1C192A;
+  --eve-table-border: rgba(226, 211, 255, .1);
+  --eve-table-text: #F5F2F8;
+  --eve-table-chrome-text: #F8F5FC;
+  --eve-table-muted: #B0A8BD;
+  --eve-table-primary: var(--primary);
+  --eve-table-primary-soft: color-mix(in srgb, var(--primary) 14%, transparent);
+
+  overflow: hidden;
+  background: var(--eve-table-bg);
+  border: 1px solid rgba(226, 211, 255, .11);
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.attendance .attendance-table .eve-table-toolbar {
+  min-height: 35px;
+  padding: 0 10px;
+  background: #1C192A;
+}
+
+.attendance .attendance-table .eve-table-toolbar-title {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.attendance .attendance-table .eve-table-toolbar-action {
+  width: 28px;
+  height: 28px;
+}
+
+.attendance .attendance-table .eve-table-head {
+  min-height: 31px;
+  padding: 0 7px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.attendance .attendance-table .eve-table-head-label {
+  font-size: 9px;
+}
+
+.attendance .attendance-table .eve-table-row {
+  gap: 8px;
+  padding: 0 9px;
+}
+
+.attendance .attendance-table .eve-table-cell {
+  min-height: 33px;
+  padding: 0 2px;
+  color: #F3EFF8;
+  font-size: 9px;
+}
+
+.attendance .attendance-table .eve-table-cell svg {
+  flex: 0 0 auto;
+  color: color-mix(in srgb, var(--primary) 78%, #E7B5FF);
+}
+
+.attendance .attendance-table .eve-badge {
+  min-width: 60px;
+  padding: 3px 8px;
+  font-size: 8px;
+}
+
+.attendance .attendance-table .eve-button {
+  width: 48px;
+  height: 21px;
+  padding: 0;
+  color: var(--primary);
+  background: #F8F5FF;
+  border: 1px solid color-mix(in srgb, var(--primary) 50%, #FFFFFF);
+  border-radius: 7px;
+}
+
+.attendance .attendance-table .eve-button .eve-button-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.attendance .attendance-table .eve-table-pagination {
+  min-height: 39px;
+  padding: 5px 10px;
+  background: #1C192A;
+}
+
+.attendance .attendance-table .eve-table-pagination-info {
+  font-size: 9px;
+}
+
+.attendance .attendance-table .eve-table-pagination-pages button {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.attendance .attendance-table .eve-table-pagination-size {
+  width: 112px;
+}
+
+.attendance .attendance-table .eve-table-pagination-size .eve-select-wrapper select {
+  height: 27px;
+  padding-left: 8px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+@media (max-width: 700px) {
+  .attendance-overview-grid,
+  .attendance-insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-distribution {
+    grid-template-columns: minmax(130px, 146px) minmax(0, 1fr);
+    justify-content: center;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance .panel-body {
+    padding: 8px;
+  }
+
+  .attendance-distribution {
+    grid-template-columns: 126px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .attendance-distribution-chart {
+    width: 126px;
+    height: 126px;
+  }
+
+  .attendance-distribution-center strong {
+    font-size: 15px;
+  }
+
+  .attendance-distribution-label,
+  .attendance-distribution-item strong {
+    font-size: 8px;
+  }
 }

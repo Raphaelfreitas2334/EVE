@@ -11,6 +11,7 @@ import {
 } from "chart.js";
 
 import { Radar } from "react-chartjs-2";
+import { getChartTextColors } from "../../../../config/chart";
 
 ChartJS.register(
     RadialLinearScale,
@@ -36,6 +37,8 @@ const EveRadarChart = ({
     data,
     color="#6D28D9",
 }: EveRadarChartProps) => {
+
+    const textColors = getChartTextColors();
 
     return(
 
@@ -86,6 +89,25 @@ const EveRadarChart = ({
                             beginAtZero:true,
 
                             suggestedMax:100,
+
+                            pointLabels: {
+                                color: textColors.secondary,
+                                font: { size: 7 },
+                            },
+
+                            ticks: {
+                                color: textColors.secondary,
+                                backdropColor: "transparent",
+                                font: { size: 6 },
+                            },
+
+                            grid: {
+                                color: "rgba(148, 163, 184, 0.2)",
+                            },
+
+                            angleLines: {
+                                color: "rgba(148, 163, 184, 0.2)",
+                            },
 
                         },
 

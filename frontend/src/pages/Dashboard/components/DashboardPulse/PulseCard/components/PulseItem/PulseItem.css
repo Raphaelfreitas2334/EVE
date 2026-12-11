@@ -1,61 +1,29 @@
-.pulse-item{
-
-    display:flex;
-
-    align-items:flex-start;
-
-    gap:12px;
-
-    padding:14px 0;
-
-    border-bottom:1px solid var(--border);
-
+.pulse-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
 }
 
-.pulse-item:last-child{
-
-    border-bottom:none;
-
+.pulse-dot {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  margin-top: 3px;
+  border-radius: 50%;
 }
 
-.pulse-dot{
-
-    width:10px;
-
-    height:10px;
-
-    border-radius:50%;
-
-    margin-top:7px;
-
-    flex-shrink:0;
-
+.pulse-item p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--dashboard-muted, var(--text-secondary));
+  font-size: 7px;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
 }
 
-.pulse-item p{
-
-    margin:0;
-
-    color:var(--text);
-
-    line-height:1.5;
-
-}
-
-.pulse-item.success .pulse-dot{
-
-    background:var(--success);
-
-}
-
-.pulse-item.warning .pulse-dot{
-
-    background:var(--warning);
-
-}
-
-.pulse-item.danger .pulse-dot{
-
-    background:var(--danger);
-
-}
+.pulse-item.success .pulse-dot { background: #20D78A; }
+.pulse-item.warning .pulse-dot { background: #FFC24A; }
+.pulse-item.danger .pulse-dot { background: #FF506E; }

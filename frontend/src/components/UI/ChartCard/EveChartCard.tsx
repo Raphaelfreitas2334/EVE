@@ -12,23 +12,29 @@ interface EveChartCardProps {
 
     children: React.ReactNode;
 
+    icon?: React.ReactNode;
+
 }
 
 const EveChartCard = ({
     title,
     subtitle,
     children,
+    icon,
 }: EveChartCardProps) => {
 
     return (
 
-        <EveCard>
+        <EveCard className={icon ? "dashboard-chart-card" : ""}>
 
             <div className="chart-card-header">
 
                 <div>
 
-                    <h3>{title}</h3>
+                    <h3>
+                        {icon && <span className="chart-card-icon">{icon}</span>}
+                        {title}
+                    </h3>
 
                     {subtitle && (
 

@@ -1,0 +1,589 @@
+.appearance-theme-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.appearance-theme-card {
+    padding: 10px;
+
+    border: 2px solid
+        var(--border, #e2e8f0);
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.appearance-theme-card:hover {
+    border-color:
+        rgba(124, 58, 237, 0.4);
+}
+
+.appearance-theme-card.active {
+    border-color:
+        var(--primary, #7c3aed);
+
+    box-shadow:
+        0 0 0 3px rgba(124, 58, 237, 0.08);
+}
+
+.appearance-theme-preview {
+    display: flex;
+
+    height: 120px;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    border: 1px solid #e2e8f0;
+}
+
+.theme-preview-sidebar {
+    width: 28%;
+
+    background: #111827;
+}
+
+.theme-preview-content {
+    display: flex;
+    flex: 1;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 14px;
+
+    background: #f8fafc;
+}
+
+.theme-preview-content div {
+    height: 18px;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+}
+
+.appearance-theme-preview.dark
+    .theme-preview-content {
+    background: #15131f;
+}
+
+.appearance-theme-preview.dark
+    .theme-preview-content div {
+    background: #1f1b2d;
+
+    border-color: #312b43;
+}
+
+.appearance-theme-preview.system {
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff 0%,
+            #ffffff 50%,
+            #15131f 50%,
+            #15131f 100%
+        );
+}
+
+.appearance-theme-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 4px 4px;
+
+    color: var(--foreground, #334155);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.appearance-theme-label svg:last-child {
+    margin-left: auto;
+
+    color: var(--primary, #7c3aed);
+}
+
+/* ==========================================================
+   CORES
+========================================================== */
+
+.appearance-color-grid {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.appearance-color-option {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px;
+
+    border: 1px solid transparent;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: var(--foreground, #334155);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.appearance-color-option.active {
+    border-color:
+        rgba(124, 58, 237, 0.25);
+
+    background:
+        rgba(124, 58, 237, 0.05);
+}
+
+.appearance-color {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    color: #ffffff;
+}
+
+.appearance-color.purple {
+    background: #7c3aed;
+}
+
+.appearance-color.blue {
+    background: #2563eb;
+}
+
+.appearance-color.green {
+    background: #16a34a;
+}
+
+.appearance-color.red {
+    background: #dc2626;
+}
+
+/* ==========================================================
+   PRÉ-VISUALIZAÇÃO
+========================================================== */
+
+.appearance-preview {
+    display: flex;
+
+    min-height: 260px;
+
+    overflow: hidden;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+}
+
+.appearance-preview-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 180px;
+
+    padding: 18px 14px;
+
+    background: #111827;
+
+    color: #cbd5e1;
+
+    font-size: 0.7rem;
+}
+
+.appearance-preview-sidebar strong {
+    margin-bottom: 12px;
+
+    color: #8b5cf6;
+
+    font-size: 1rem;
+}
+
+.appearance-preview-sidebar span {
+    padding: 8px;
+
+    border-radius: 6px;
+}
+
+.appearance-preview-sidebar .selected {
+    background: #7c3aed;
+
+    color: #ffffff;
+}
+
+.appearance-preview-content {
+    flex: 1;
+
+    padding: 18px;
+}
+
+.appearance-preview-header {
+    margin-bottom: 18px;
+
+    color: #111827;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.appearance-preview-cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+}
+
+.appearance-preview-cards > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 16px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+.appearance-preview-cards small {
+    color: #64748b;
+
+    font-size: 0.65rem;
+}
+
+.appearance-preview-cards strong {
+    color: #111827;
+
+    font-size: 1.2rem;
+}
+
+/* ==========================================================
+   AÇÕES
+========================================================== */
+
+.appearance-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding-bottom: 8px;
+}
+
+/* ==========================================================
+   DENSIDADE
+========================================================== */
+
+.settings-section {
+    --eve-density-factor: var(--eve-density, 1);
+}
+
+.settings-card {
+    padding:
+        calc(24px * var(--eve-density-factor));
+}
+
+/* ==========================================================
+   PREVIEW DINÂMICO
+========================================================== */
+
+.appearance-preview {
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* ==========================================================
+   TEMA DO PREVIEW
+========================================================== */
+
+.appearance-preview-content {
+    background: var(
+        --background,
+        #f8fafc
+    );
+
+    transition:
+        background 0.25s ease;
+}
+
+.appearance-preview-cards > div {
+    background: var(
+        --card,
+        #ffffff
+    );
+
+    border-color: var(
+        --border,
+        #e2e8f0
+    );
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.appearance-preview-header,
+.appearance-preview-cards strong {
+    color: var(
+        --foreground,
+        #111827
+    );
+}
+
+/* ==========================================================
+   COR PRINCIPAL
+========================================================== */
+
+.appearance-theme-card.active {
+    border-color:
+        var(--primary, #7c3aed);
+
+    box-shadow:
+        0 0 0 3px
+        var(--primary-soft,
+        rgba(124, 58, 237, 0.08));
+}
+
+.appearance-color-option.active {
+    border-color:
+        var(--primary, #7c3aed);
+
+    background:
+        var(--primary-soft,
+        rgba(124, 58, 237, 0.06));
+}
+
+.appearance-theme-label svg:last-child {
+    color:
+        var(--primary, #7c3aed);
+}
+
+/* ==========================================================
+   PREVIEW DINÂMICO
+========================================================== */
+
+.appearance-preview {
+    --preview-primary: #7c3aed;
+
+    display: flex;
+
+    min-height: 260px;
+
+    overflow: hidden;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* ==========================================================
+   PREVIEW CLARO
+========================================================== */
+
+.appearance-preview.preview-light {
+    background: #f8fafc;
+
+    color: #111827;
+}
+
+.appearance-preview.preview-light
+.appearance-preview-content {
+    background: #f8fafc;
+}
+
+.appearance-preview.preview-light
+.appearance-preview-cards > div {
+    background: #ffffff;
+
+    border-color: #e2e8f0;
+}
+
+.appearance-preview.preview-light
+.appearance-preview-header,
+.appearance-preview.preview-light
+.appearance-preview-cards strong {
+    color: #111827;
+}
+
+/* ==========================================================
+   PREVIEW ESCURO
+========================================================== */
+
+.appearance-preview.preview-dark {
+    background: #15131f;
+
+    border-color: #312b43;
+
+    color: #f8fafc;
+}
+
+.appearance-preview.preview-dark
+.appearance-preview-content {
+    background: #0f0d17;
+}
+
+.appearance-preview.preview-dark
+.appearance-preview-cards > div {
+    background: #1b1827;
+
+    border-color: #312b43;
+}
+
+.appearance-preview.preview-dark
+.appearance-preview-header,
+.appearance-preview.preview-dark
+.appearance-preview-cards strong {
+    color: #f8fafc;
+}
+
+.appearance-preview.preview-dark
+.appearance-preview-cards small {
+    color: #94a3b8;
+}
+
+/* ==========================================================
+   PREVIEW AUTOMÁTICO
+========================================================== */
+
+.appearance-preview.preview-system {
+    background: #f8fafc;
+}
+
+/* ==========================================================
+   SIDEBAR DO PREVIEW
+========================================================== */
+
+.appearance-preview-sidebar .selected {
+    background: var(
+        --preview-primary
+    ) !important;
+}
+
+/* ==========================================================
+   COR PRINCIPAL DO PREVIEW
+========================================================== */
+
+.appearance-preview-sidebar strong {
+    color: var(
+        --preview-primary
+    ) !important;
+}
+
+/* ==========================================================
+   TEMA ESCURO - OPÇÕES DE TEMA
+========================================================== */
+
+[data-eve-theme="dark"] .appearance-theme-card {
+    color: #1E293B;
+}
+
+[data-eve-theme="dark"] .appearance-theme-card
+.appearance-theme-label {
+    color: #1E293B;
+}
+
+[data-eve-theme="dark"] .appearance-theme-card
+.appearance-theme-label span {
+    color: #1E293B;
+}
+
+[data-eve-theme="dark"] .appearance-theme-card
+.appearance-theme-label svg {
+    color: #64748B;
+}
+
+/* Opção selecionada */
+
+[data-eve-theme="dark"] .appearance-theme-card.active
+.appearance-theme-label {
+    color: #1E293B;
+}
+
+[data-eve-theme="dark"] .appearance-theme-card.active
+.appearance-theme-label span {
+    color: #1E293B;
+}
+
+/* Check da opção selecionada */
+
+[data-eve-theme="dark"] .appearance-theme-card.active
+.appearance-theme-label svg:last-child {
+    color: var(--primary, #7C3AED);
+}
+
+@media (max-width: 800px) {
+    .appearance-theme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .appearance-preview {
+        overflow-x: auto;
+    }
+
+    .appearance-preview-sidebar {
+        flex: 0 0 150px;
+    }
+}
+
+@media (max-width: 600px) {
+    .appearance-actions {
+        flex-direction: column;
+    }
+
+    .appearance-actions button {
+        width: 100%;
+    }
+
+    .appearance-preview-cards {
+        grid-template-columns: 1fr;
+    }
+}

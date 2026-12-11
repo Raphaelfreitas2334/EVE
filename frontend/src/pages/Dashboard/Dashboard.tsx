@@ -1,38 +1,34 @@
+
 import "./Dashboard.css";
 
-import EvePageHeader from "../../components/UI/PageHeader";
-
 import DashboardStats from "./components/DashboardStats/DashboardStats";
-
-import DashboardInsights from "./components/DashboardInsights/DashboardInsights";
-
-import IntelligenceCenter from "./components/IntelligenceCenter";
-import DashboardCharts from "./components/DashboardCharts/DashboardCharts";
-import DashboardPulse from "./components/DashboardPulse/DashboardPulse";
+import DashboardHeader from "./components/DashboardHeader/DashboardHeader";
 import DashboardActivities from "./components/DashboardActivities/DashboardActivities";
-  
+import DashboardPulse from "./components/DashboardPulse/DashboardPulse";
+import IntelligenceCenter from "./components/IntelligenceCenter";
+import DashboardInsights from "./components/DashboardInsights/DashboardInsights";
+import DashboardCharts from "./components/DashboardCharts/DashboardCharts";
+
+// Ajustes visuais centralizados do Dashboard
+import "./DashboardLayoutTune.css";
 
 const Dashboard = () => {
   return (
-    <main>
-
-      <EvePageHeader
-        title="Dashboard"
-        subtitle="Veja os principais indicadores da sua instituição."
-      />
+    <main className="dashboard-page">
+      <DashboardHeader />
 
       <DashboardStats />
 
-      <DashboardActivities />
-
-      <DashboardPulse />
+      <div className="dashboard-middle-grid">
+        <DashboardActivities />
+        <DashboardPulse />
+      </div>
 
       <IntelligenceCenter />
 
       <DashboardInsights />
-      <br/>
-      <DashboardCharts />
 
+      <DashboardCharts />
     </main>
   );
 };

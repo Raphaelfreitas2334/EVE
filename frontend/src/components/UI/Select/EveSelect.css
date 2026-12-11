@@ -14,13 +14,13 @@
 
     padding: 0 44px 0 16px;
 
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--border);
 
     border-radius: 12px;
 
-    background: #FFFFFF;
+    background: var(--card);
 
-    color: #111827;
+    color: var(--text-primary);
 
     font-size: .95rem;
 
@@ -40,7 +40,7 @@
 
     border-color: #C4B5FD;
 
-    background: #FAFAFF;
+    background: var(--surface-hover);
 
 }
 
@@ -94,7 +94,7 @@
 
     font-size: .82rem;
 
-    color: #6B7280;
+    color: var(--text-secondary);
 
 }
 

@@ -1,35 +1,77 @@
-.student-table {
-    background: var(--card);
-    border: none;
-    border-radius: 0;
-    overflow: hidden;
-    box-shadow: none;
-    margin-top: 0;
+.students {
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.students-content {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.students-main {
+  width: 100%;
+  min-width: 0;
+}
+
+.students .panel {
+  overflow: hidden;
+  color: #F8F5FC;
+  background:
+    radial-gradient(ellipse at 82% 0%, color-mix(in srgb, var(--primary) 17%, transparent), transparent 42%),
+    linear-gradient(145deg, #1D1730, #141221 74%);
+  border: 1px solid color-mix(in srgb, var(--primary) 43%, rgba(255, 255, 255, 0.12));
+  border-radius: 14px;
+  box-shadow: 0 10px 32px rgba(7, 3, 20, 0.2);
+}
+
+.students .panel-header {
+  padding: 13px 17px;
+  background: transparent;
+  border-bottom: 1px solid rgba(216, 197, 255, 0.14);
+}
+
+.students .panel-header h3 {
+  color: #F8F5FC;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.students .panel-body {
+  min-height: 0;
+  padding: 14px 17px 16px;
+  color: #F8F5FC;
+  background: transparent;
 }
 
 .students-table-container {
-    width: 100%;
-    overflow: hidden;
-    border: 1px solid var(--eve-table-border, rgba(255, 255, 255, 0.12));
-    border-radius: 12px;
-    background: var(--eve-table-surface, #1B1827);
+  width: 100%;
+  overflow: hidden;
+  background: var(--eve-table-surface, #1B1827);
+  border: 1px solid var(--eve-table-border, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
 }
 
 .students-table-container .eve-table-pagination {
-    border-top: 1px solid var(--eve-table-border, rgba(255, 255, 255, 0.12));
-    border-radius: 0;
-    margin: 0;
+  margin: 0;
+  border-top: 1px solid var(--eve-table-border, rgba(255, 255, 255, 0.12));
+  border-radius: 0;
 }
 
-.students-table-container .student-table {
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    margin-top: 0 !important;
+.students-table-container .eve-table {
+  margin-top: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
-.students-table-container {
-    border: 1px solid var(--eve-table-border, rgba(255, 255, 255, 0.12));
-    border-radius: 12px;
-    overflow: hidden;
+@media (max-width: 620px) {
+  .students .panel-header {
+    padding: 12px 14px;
+  }
+
+  .students .panel-body {
+    padding: 10px;
+  }
 }

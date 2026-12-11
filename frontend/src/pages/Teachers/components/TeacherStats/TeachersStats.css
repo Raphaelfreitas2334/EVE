@@ -1,9 +1,140 @@
 .teachers-stats {
   display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
 
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+.teacher-stat-card {
+  --teacher-stat-accent: var(--primary);
+  --teacher-stat-glow: color-mix(in srgb, var(--teacher-stat-accent) 25%, transparent);
 
-  gap: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 88px;
+  padding: 10px 11px 9px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--teacher-stat-glow), transparent 57%),
+    linear-gradient(145deg, #211831, #151321 76%);
+  border: 1px solid color-mix(in srgb, var(--teacher-stat-accent) 58%, rgba(255, 255, 255, 0.12));
+  border-radius: 11px;
+  box-shadow: 0 7px 18px rgba(8, 3, 22, 0.18);
+}
 
-  margin-bottom: 40px;
+.teacher-stat-card.success {
+  --teacher-stat-accent: #19D99A;
+  --teacher-stat-glow: rgba(25, 217, 154, 0.22);
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--teacher-stat-glow), transparent 58%),
+    linear-gradient(145deg, #142A2A, #151321 76%);
+}
+
+.teacher-stat-card.warning {
+  --teacher-stat-accent: #FFC447;
+  --teacher-stat-glow: rgba(255, 196, 71, 0.22);
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--teacher-stat-glow), transparent 58%),
+    linear-gradient(145deg, #30251E, #151321 76%);
+}
+
+.teacher-stat-card.info {
+  --teacher-stat-accent: #25C5FF;
+  --teacher-stat-glow: rgba(37, 197, 255, 0.22);
+  background:
+    radial-gradient(ellipse at 100% 100%, var(--teacher-stat-glow), transparent 58%),
+    linear-gradient(145deg, #142536, #151321 76%);
+}
+
+.teacher-stat-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.teacher-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  color: color-mix(in srgb, var(--teacher-stat-accent) 72%, #FFFFFF);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--teacher-stat-accent) 66%, #5C19B8), #27103F);
+  border: 1px solid color-mix(in srgb, var(--teacher-stat-accent) 46%, transparent);
+  border-radius: 9px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--teacher-stat-accent) 22%, transparent);
+}
+
+.teacher-stat-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.teacher-stat-copy h2 {
+  overflow: hidden;
+  margin: 0 0 1px;
+  color: #F8F5FC;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-stat-copy strong {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.teacher-stat-card p {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 36px);
+  margin: 6px 0 0;
+  color: #D0C9DC;
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+.teacher-stat-sparkline {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 31%;
+  max-width: 54px;
+  height: 20px;
+  overflow: visible;
+}
+
+.teacher-stat-sparkline polyline {
+  fill: none;
+  stroke: var(--teacher-stat-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--teacher-stat-accent) 80%, transparent));
+}
+
+@media (max-width: 1050px) {
+  .teachers-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .teachers-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .teachers-stats {
+    grid-template-columns: 1fr;
+  }
 }

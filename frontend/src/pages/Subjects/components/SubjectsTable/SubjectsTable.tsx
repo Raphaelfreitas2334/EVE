@@ -15,10 +15,11 @@ import { createSubjectsMenu } from "../../config/SubjectsMenu";
 
 interface SubjectsTableProps {
   subjects: SubjectsModel[];
+  allSubjects: SubjectsModel[];
   table: ReturnType<typeof useSubjects>["table"];
 }
 
-const SubjectsTable = ({ subjects, table }: SubjectsTableProps) => {
+const SubjectsTable = ({ subjects, allSubjects, table }: SubjectsTableProps) => {
   const columns = useMemo<EveDataTableColumn<SubjectsModel>[]>(
     () => [
       {
@@ -82,6 +83,7 @@ const SubjectsTable = ({ subjects, table }: SubjectsTableProps) => {
         rowKey="id"
         columns={columns}
         rows={subjects}
+        allRows={allSubjects}
         table={table}
         hoverRows
         actions={(subject) => (

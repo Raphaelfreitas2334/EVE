@@ -1,48 +1,119 @@
 .teachers-context {
-  background: var(--card);
-
-  border: 1px solid var(--border);
-
-  border-radius: var(--radius);
-
-  padding: 24px;
-
-  margin-bottom: 32px;
+  margin: 0 0 12px;
+  padding: 10px 12px 12px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--primary) 25%, transparent), transparent 48%),
+    linear-gradient(125deg, #201632, #171322 78%);
+  border: 1px solid color-mix(in srgb, var(--primary) 78%, #30213F);
+  border-radius: 11px;
+  box-shadow: 0 8px 23px rgba(8, 3, 22, 0.2);
 }
 
 .teachers-context-header {
-  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.teachers-context-icon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  color: #F1D7FF;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 90%, #A62EFF), #341060);
+  border: 1px solid color-mix(in srgb, var(--primary) 68%, #E8C4FF);
+  border-radius: 8px;
 }
 
 .teachers-context-header h3 {
-  font-size: 20px;
-
-  color: var(--text);
+  margin: 0;
+  color: #F8F5FC;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
 }
 
 .teachers-context-header p {
-  color: var(--text-secondary);
-
-  margin-top: 4px;
+  margin: 2px 0 0;
+  color: #D1C9DD;
+  font-size: 10px;
+  line-height: 1.25;
 }
 
 .teachers-context-filters {
   display: grid;
-
-  grid-template-columns: repeat(4, 1fr);
-
-  gap: 16px;
-
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(118px, 0.72fr);
+  gap: 10px;
   align-items: end;
 }
 
-@media (max-width: 1200px) {
+.teachers-context .eve-form-field {
+  gap: 4px;
+}
+
+.teachers-context .eve-form-label {
+  color: #F5F0FA;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.teachers-context .eve-select-wrapper select {
+  height: 30px;
+  padding: 0 33px 0 11px;
+  color: #F8F5FC;
+  background: rgba(24, 18, 38, 0.96);
+  border-color: rgba(180, 154, 220, 0.3);
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.teachers-context .eve-select-wrapper select:hover {
+  background: #211934;
+  border-color: color-mix(in srgb, var(--primary) 72%, #FFFFFF);
+}
+
+.teachers-context .eve-select-wrapper select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.teachers-context .eve-select-wrapper select option {
+  color: #F8F5FC;
+  background: #1B1628;
+}
+
+.teachers-context .eve-select-icon {
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  color: color-mix(in srgb, var(--primary) 78%, #E5B5FF);
+}
+
+.teachers-context .teachers-clear-button {
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  color: var(--primary);
+  background: #F8F5FF;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, #FFFFFF);
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.teachers-context .teachers-clear-button:hover {
+  background: #FFFFFF;
+}
+
+@media (max-width: 800px) {
   .teachers-context-filters {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .teachers-context-filters {
     grid-template-columns: 1fr;
   }

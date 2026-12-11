@@ -1,59 +1,33 @@
 import "./ClassesOverview.css";
-
 import Panel from "../../../../components/UI/Panel/Panel";
-
-
-import type { ClassModel } from "../../data/mockClasses";
 import EveDoughnutChart from "../../../../components/UI/Chart/DoughnutChart";
+import type { ClassModel } from "../../data/mockClasses";
 
 interface ClassesOverviewProps {
-    classes: ClassModel[];
+  classes: ClassModel[];
 }
 
-const ClassesOverview = ({
-    classes,
-}: ClassesOverviewProps) => {
+const ClassesOverview = ({ classes }: ClassesOverviewProps) => {
+  const activeClasses = classes.filter((item) => item.status === "Ativa").length;
+  const plannedClasses = classes.filter((item) => item.status === "Planejada").length;
+  const closedClasses = classes.filter((item) => item.status === "Encerrada").length;
+  const primaryColor =
+    getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#6D28D9";
 
-    const activeClasses = classes.filter(
-        (item) => item.status === "Ativa"
-    ).length;
-
-    const plannedClasses = classes.filter(
-        (item) => item.status === "Planejada"
-    ).length;
-
-    const closedClasses = classes.filter(
-        (item) => item.status === "Encerrada"
-    ).length;
-
-    return (
-
-        <Panel title="Visão Geral">
-
-            <EveDoughnutChart
-                labels={[
-                    "Ativas",
-                    "Planejadas",
-                    "Encerradas",
-                ]}
-                data={[
-                    activeClasses,
-                    plannedClasses,
-                    closedClasses,
-                ]}
-                colors={[
-                    "#6D28D9",
-                    "#3B82F6",
-                    "#EF4444",
-                ]}
-                
-                height={180}
-            />
-
-        </Panel>
-
-    );
-
+  return (
+    <Panel title="Visão Geral">
+      <EveDoughnutChart
+        labels={["Ativas", "Planejadas", "Encerradas"]}
+        data={[activeClasses, plannedClasses, closedClasses]}
+        colors={[primaryColor, "#B86CFF", "#EF4444"]}
+        height={115}
+        cutout="64%"
+        legendPosition="right"
+        legendFontSize={9}
+        showDataLabels
+      />
+    </Panel>
+  );
 };
 
 export default ClassesOverview;

@@ -22,7 +22,7 @@
 
 .dropdown-trigger:hover{
 
-    background:#F3F4F6;
+    background:var(--surface-hover);
 
 }
 
@@ -36,7 +36,7 @@
 
     width:220px;
 
-    background:white;
+    background:var(--card);
 
     border:1px solid var(--border);
 
@@ -70,11 +70,13 @@
 
     font-size:14px;
 
+    color:var(--text-primary);
+
 }
 
 .dropdown-item:hover{
 
-    background:#F8F8FC;
+    background:var(--surface-hover);
 
 }
 

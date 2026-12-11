@@ -1,0 +1,90 @@
+/* ==========================================================
+   TEMA ESCURO - MINHA CONTA
+========================================================== */
+
+[data-eve-theme="dark"] .settings-section {
+    color: #F8FAFC;
+}
+
+/* Títulos e textos */
+
+[data-eve-theme="dark"] .settings-section h2,
+[data-eve-theme="dark"] .settings-section h3,
+[data-eve-theme="dark"] .settings-section strong {
+    color: #F8FAFC;
+}
+
+[data-eve-theme="dark"] .settings-section p,
+[data-eve-theme="dark"] .settings-section small,
+[data-eve-theme="dark"] .settings-account-info span {
+    color: #94A3B8;
+}
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+[data-eve-theme="dark"] .settings-section .settings-card {
+    background: #15131F;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================
+   PERFIL
+========================================================== */
+
+[data-eve-theme="dark"] .settings-account-profile {
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+[data-eve-theme="dark"] .settings-account-avatar {
+    background: rgba(124, 58, 237, 0.16);
+    color: var(--primary, #7C3AED);
+}
+
+/* ==========================================================
+   BOTÕES SECUNDÁRIOS
+========================================================== */
+
+[data-eve-theme="dark"] .settings-secondary-button {
+    background: #1B1827;
+    color: #F8FAFC;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-eve-theme="dark"] .settings-secondary-button:hover {
+    background: #211D2E;
+    border-color: rgba(255, 255, 255, 0.20);
+}
+
+/* ==========================================================
+   PREFERÊNCIAS
+========================================================== */
+
+[data-eve-theme="dark"] .settings-switch-row {
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+[data-eve-theme="dark"] .settings-switch-row strong {
+    color: #F8FAFC;
+}
+
+[data-eve-theme="dark"] .settings-switch-row small {
+    color: #94A3B8;
+}
+
+/* ==========================================================
+   SEGURANÇA
+========================================================== */
+
+[data-eve-theme="dark"] .settings-security-row {
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+[data-eve-theme="dark"] .settings-security-row strong {
+    color: #F8FAFC;
+}
+
+[data-eve-theme="dark"] .settings-security-row small {
+    color: #94A3B8;
+}

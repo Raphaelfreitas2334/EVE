@@ -1,57 +1,165 @@
-.insights-header{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:14px;
-
-    margin-bottom:24px;
-
+.dashboard-ai-summary.eve-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(175px, 0.8fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 7px 12px;
+  overflow: hidden;
+  color: #FFFFFF;
+  background:
+    radial-gradient(ellipse at 18% 55%, rgba(130, 40, 255, 0.72), transparent 29%),
+    radial-gradient(ellipse at 90% 120%, rgba(97, 27, 205, 0.72), transparent 48%),
+    linear-gradient(105deg, #24103F, #1B1034 48%, #321164);
+  border-color: color-mix(in srgb, var(--primary) 55%, #3F2465);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(58, 20, 112, 0.25);
 }
 
-.insights-header svg{
-
-    color:var(--primary);
-
+.dashboard-ai-summary.eve-card::before {
+  position: absolute;
+  inset: auto -8% -68px 16%;
+  height: 115px;
+  content: "";
+  background: radial-gradient(ellipse, rgba(172, 66, 255, 0.34), transparent 68%);
+  pointer-events: none;
 }
 
-.insights-header h2{
-
-    color:var(--text);
-
+.dashboard-ai-summary.eve-card:hover {
+  transform: none;
 }
 
-.insights-list{
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:18px;
-
+.dashboard-ai-robot-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 47px;
 }
 
-.insight-item{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:16px;
-
-    padding:16px;
-
-    border-radius:var(--radius-md);
-
-    background:var(--background);
-
+.dashboard-ai-robot-ring {
+  position: absolute;
+  width: 41px;
+  height: 41px;
+  border: 1px solid rgba(220, 171, 255, 0.7);
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px rgba(186, 92, 255, 0.95),
+    0 0 24px rgba(152, 53, 255, 0.55),
+    inset 0 0 15px rgba(177, 77, 255, 0.22);
 }
 
-.insight-item svg{
+.dashboard-ai-robot {
+  position: relative;
+  z-index: 1;
+  width: 43px;
+  height: 49px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 9px rgba(13, 3, 34, 0.5));
+}
 
-    color:var(--primary);
+.dashboard-ai-intro {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
 
-    flex-shrink:0;
+.dashboard-ai-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 
+.dashboard-ai-heading svg {
+  flex: 0 0 auto;
+  color: #DEB7FF;
+}
+
+.dashboard-ai-heading h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dashboard-ai-intro p {
+  margin: 4px 0 5px;
+  color: #DED2F3;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+.dashboard-ai-status {
+  color: #C49AF4;
+  font-size: 7px;
+  font-weight: 650;
+}
+
+.dashboard-ai-findings {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+  min-width: 0;
+}
+
+.dashboard-ai-finding {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dashboard-ai-finding svg {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.dashboard-ai-finding span {
+  overflow: hidden;
+  color: #F0EAF8;
+  font-size: 7px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-ai-finding.rose svg { color: #FF6E9A; }
+.dashboard-ai-finding.green svg { color: #48E7A0; }
+.dashboard-ai-finding.amber svg { color: #FFD064; }
+.dashboard-ai-finding.violet svg { color: #C68CFF; }
+
+@media (max-width: 620px) {
+  .dashboard-ai-summary.eve-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .dashboard-ai-robot-wrap {
+    width: 54px;
+    height: 58px;
+  }
+
+  .dashboard-ai-robot-ring {
+    width: 49px;
+    height: 49px;
+  }
+
+  .dashboard-ai-robot {
+    width: 52px;
+    height: 59px;
+  }
+
+  .dashboard-ai-findings {
+    grid-column: 1 / -1;
+    padding: 0 4px 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-ai-findings {
+    grid-template-columns: 1fr;
+  }
 }
